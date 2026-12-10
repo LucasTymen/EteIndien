@@ -1,19 +1,35 @@
-# Config Vercel — lppp-eteindien
+# Config Vercel — LucasTymen/EteIndent (site 100 % statique, racine du repo)
 
-Le repo **lppp-eteindien** contient le monorepo LPPP (Django + frontend Next.js).  
-Sans config : Vercel lance `next build` → erreur « Couldn't find pages or app ».
+Le repo ne contient **aucun framework** (pas de package.json) : Vercel doit servir
+les fichiers statiques tels quels, **sans build**.
 
-## Solution : Root Directory (OBLIGATOIRE)
+## vercel.json (racine)
 
-Dans **Vercel** → Projet **lppp-eteindien** → **Settings** → **General** :
+```json
+{
+  "version": 2,
+  "framework": null,
+  "outputDirectory": "."
+}
+```
 
-| Paramètre       | Valeur |
-|-----------------|--------|
-| **Root Directory** | `deploy/static-oppy-ai-vercel` |
-| **Framework Preset** | **Other** |
-| **Build Command** | (vide — Override) |
-| **Output Directory** | `.` |
+- `framework: null` = preset **Other**, aucune détection de framework.
+- **PAS de `buildCommand` / `installCommand` vides** (`""`) : selon les versions,
+  Vercel les ignore ou échoue dessus — d'où les déploiements qui tente un build.
+- `outputDirectory: "."` = racine du repo.
 
-**Important** : Root Directory doit pointer sur ce dossier. Sinon Vercel build depuis la racine (frontend Next.js) et échoue.
+## Réglages dashboard (New Project → import LucasTymen/EteIndent)
 
-Le `package.json` ici contient un `vercel-build` no-op au cas où Vercel exécute une commande de build.
+| Paramètre | Valeur |
+|-----------|--------|
+| Root Directory | `./` |
+| Framework Preset | **Other** |
+| Build Command | **Override** activé, champ **vide** |
+| Output Directory | `.` |
+| Install Command | **Override** activé, champ **vide** |
+
+Puis **Deploy**. En cas d'ancien projet lié à ce repo : le push sur `main`
+déclenche un redéploiement automatique ; sinon **Redeploy** depuis l'overview.
+
+Réf. : `deploy/PUSH-OPPY-AI.md` (même stratégie que lppp-oppy-ai, mais ici le repo
+est déjà 100 % statique à la racine, donc aucune commande de build).
