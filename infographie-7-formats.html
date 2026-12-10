@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infographie — ETEINDIEN — LPPP</title>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --ink: #0f1f35;
+      --text: #e8eef7;
+      --muted: #8fa3bc;
+      --accent: #00c853;
+      --warn: #ffb020;
+      --line: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 2rem 1rem 3rem;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.5rem;
+    }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    section {
+      background: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    .grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+    .swot { font-size: 0.9rem; }
+    .swot strong { color: var(--warn); }
+    ul { margin: 0; padding-left: 1.1rem; }
+    li { margin-bottom: 0.35rem; }
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .funnel div {
+      padding: 0.6rem 0.85rem;
+      background: rgba(0,200,83,0.12);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    .comp {
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: 0.45rem 0.5rem; text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    footer { margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
+    .oppy-lvh-nav { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.65rem; margin: -2rem -1rem 1.25rem -1rem; padding: 0.55rem 1rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--navy) 94%, transparent); backdrop-filter: blur(8px); }
+    .oppy-lvh-nav a { color: var(--muted); text-decoration: none; font-size: 0.82rem; padding: 0.28rem 0.55rem; border-radius: 8px; border: 1px solid transparent; }
+    .oppy-lvh-nav a:hover { color: var(--text); border-color: var(--line); background: rgba(255,255,255,0.04); }
+    .oppy-lvh-nav .oppy-lvh-brand { font-weight: 700; color: var(--text); }
+  </style>
+</head>
+<body>
+<nav class="oppy-lvh-nav" aria-label="Navigation kit">
+  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
+  <a href="livre-blanc.html">Livre blanc</a>
+  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
+  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
+  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
+  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
+  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
+  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
+  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
+  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
+  <a href="simulateur.html">Simulateur</a>
+  <a href="devis.html">Devis</a>
+  <a href="plan-action.html">Plan 90 j</a>
+  <a href="dossier-documentaire.html">Sources</a>
+</nav>
+<div class="wrap">
+  <div class="header">
+    <div class="badge"><span class="badge-dot"></span>Synthèse 7 formats · Été Indien</div>
+    <h2>Synthèse — sept formats de lecture</h2>
+    <p class="sub">Chaque page affiche le bandeau « Avis chiffré » synchronisé (devis partagé). Contenus qualitatifs ou hypothèses étiquetées — aucun contenu d2019ancien projet, aucune mesure arbitraire.</p>
+  </div>
+  <ul>
+    <li><a href="03_chiffres_cles.html">03 — Chiffres clés (déclarés)</a></li>
+    <li><a href="04_dashboard_strategique.html">04 — Dashboard pilote (à mesurer)</a></li>
+    <li><a href="05_swot_interactif.html">05 — SWOT qualitatif</a></li>
+    <li><a href="06_spider_benchmark.html">06 — Matrice concurrents (qualitative)</a></li>
+    <li><a href="competitive_mapping_2d.html">Cartographie 2D (qualitative)</a></li>
+    <li><a href="08_radar_positionnement.html">08 — Radar positionnement (qualitative)</a></li>
+    <li><a href="radar_chart_positioning.html">Radar (qualitative)</a></li>
+    <li><a href="09_porter_pestel_cadres.html">09 — Porter &amp; PESTEL</a></li>
+    <li><a href="01_link_juice_flow.html">01 — Maillage conceptuel</a></li>
+    <li><a href="02_revenue_gap_calculator.html">02 — Écarts de revenus (hypothèses)</a></li>
+    <li><a href="07_reverse_waterfall_native.html">07 — Waterfall (hypothèses)</a></li>
+    <li><a href="positionnement-marketing.html">Positionnement marketing</a></li>
+    <li><a href="infographie-7-formats.html">Infographie de synthèse 7 formats</a></li>
+  </ul>
+  <p>Chapitres du livre blanc : <a href="livre-blanc.html">sommaire</a>.</p>
+</div>
+<script src="assets/js/devis-sync.js"></script>
+</body>
+</html>

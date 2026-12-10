@@ -2,7 +2,7 @@
 
  * Waves Pins Three.js — Hero background (sans GUI).
 
- * Adapté pour LPPP-OppyAI, couleurs charte Oppy (cyan/turquoise).
+ * Composant hero générique réutilisable (three.js waves/pins) — conservé pour usage futur.
 
  * Position fixe viewport, parallaxe.
 

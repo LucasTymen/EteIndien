@@ -31,5 +31,5 @@ les fichiers statiques tels quels, **sans build**.
 Puis **Deploy**. En cas d'ancien projet lié à ce repo : le push sur `main`
 déclenche un redéploiement automatique ; sinon **Redeploy** depuis l'overview.
 
-Réf. : `deploy/PUSH-OPPY-AI.md` (même stratégie que lppp-oppy-ai, mais ici le repo
+Réf. : procédure LPPP de push Vercel (même stratégie que les autres landings LPPP, mais ici le repo
 est déjà 100 % statique à la racine, donc aucune commande de build).

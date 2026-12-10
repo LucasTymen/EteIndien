@@ -54,128 +54,51 @@ body { margin: 0; background: var(--color-background-primary); color: var(--colo
 </style>
 </head>
 <body>
-<nav class="oppy-lvh-nav" aria-label="Navigation LPPP ETEINDIEN">
-  <a class="oppy-lvh-brand" href="../">← Accueil LPPP</a>
-  <a href="../#infographies-audit">Section dashboard</a>
-  <a href="infographies-oppy-ai.html">Kit 8 composants</a>
-  <a href="positionnement-marketing.html">Positionnement</a>
-  <a href="dossier-documentaire.html">Rapport</a>
+<nav class="oppy-lvh-nav" aria-label="Navigation kit">
+  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
+  <a href="livre-blanc.html">Livre blanc</a>
+  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
+  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
+  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
+  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
+  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
+  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
+  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
+  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
+  <a href="simulateur.html">Simulateur</a>
+  <a href="devis.html">Devis</a>
+  <a href="plan-action.html">Plan 90 j</a>
+  <a href="dossier-documentaire.html">Sources</a>
 </nav>
-<div class="rgc-wrap">
-  <div class="rgc-section">
-    <div class="rgc-title">Paramètres business</div>
-
-    <div class="rgc-row">
-      <span class="rgc-label">Visiteurs qualifiés / mois</span>
-      <input type="range" min="1000" max="50000" step="500" value="10000" id="visitors" style="flex:1" oninput="calc()">
-      <span class="rgc-val" id="v-visitors">10 000</span>
-    </div>
-    <div class="rgc-row">
-      <span class="rgc-label">ACV moyen (€)</span>
-      <input type="range" min="5000" max="150000" step="5000" value="50000" id="acv" style="flex:1" oninput="calc()">
-      <span class="rgc-val" id="v-acv">50 000 €</span>
-    </div>
-    <div class="rgc-row">
-      <span class="rgc-label">Taux de closing (%)</span>
-      <input type="range" min="5" max="40" step="1" value="10" id="closing" style="flex:1" oninput="calc()">
-      <span class="rgc-val" id="v-closing">10 %</span>
-    </div>
-    <div class="rgc-row">
-      <span class="rgc-label">Friction actuelle (perte SEO)</span>
-      <input type="range" min="10" max="60" step="1" value="20" id="friction" style="flex:1" oninput="calc()">
-      <span class="rgc-val" id="v-friction">20 %</span>
-    </div>
+<div class="wrap">
+  <div class="header">
+    <div class="badge"><span class="badge-dot"></span>Modèle partagé · simulateur/devis</div>
+    <h2>Entonnoir &amp; écarts de revenus — hypothèses du modèle partagé</h2>
+    <p class="sub">Un seul modèle (formules du classeur xlsx) : <a href="simulateur.html">simulateur</a> · <a href="devis.html">avis chiffré</a>. <strong>Hypothèses illustratives étiquetées, pas de données réelles.</strong> Ce bandeau et les valeurs ci-dessous se synchronisent avec toutes les infographies (query string / localStorage).</p>
   </div>
-
-  <div class="rgc-section">
-    <div class="rgc-title">Taux de conversion</div>
-    <div class="rgc-compare">
-      <div>
-        <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;">Site actuel (non optimisé)</div>
-        <div class="rgc-row" style="margin-bottom:4px;">
-          <input type="range" min="0.5" max="10" step="0.5" value="2" id="cvr-low" style="flex:1" oninput="calc()">
-          <span class="rgc-val" id="v-cvr-low" style="color:#A32D2D;">2,0 %</span>
-        </div>
-      </div>
-      <div>
-        <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;">Après optimisation (ta mission)</div>
-        <div class="rgc-row" style="margin-bottom:4px;">
-          <input type="range" min="0.5" max="10" step="0.5" value="5" id="cvr-high" style="flex:1" oninput="calc()">
-          <span class="rgc-val" id="v-cvr-high" style="color:#3B6D11;">5,0 %</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="rgc-section">
-    <div class="rgc-title">Résultats</div>
-    <div class="rgc-compare" style="margin-bottom:1rem;">
-      <div class="rgc-scenario before">
-        <div class="rgc-scenario-label">AVANT — site actuel</div>
-        <div class="rgc-scenario-num" id="r-ca-low">—</div>
-        <div class="rgc-scenario-sub" id="r-leads-low">—</div>
-      </div>
-      <div class="rgc-scenario after">
-        <div class="rgc-scenario-label">APRÈS — optimisé</div>
-        <div class="rgc-scenario-num" id="r-ca-high">—</div>
-        <div class="rgc-scenario-sub" id="r-leads-high">—</div>
-      </div>
-    </div>
-
-    <div style="margin-bottom:6px;font-size:12px;color:var(--color-text-secondary);">Impact de la friction technique (perte immédiate)</div>
-    <div class="rgc-gap-bar"><div class="rgc-gap-fill" id="bar-friction" style="width:20%"></div></div>
-    <div style="font-size:12px;color:#A32D2D;margin-bottom:14px;" id="r-friction-loss">—</div>
-
-    <div class="rgc-gap-box">
-      <div>
-        <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px;">Revenue Gap annuel</div>
-        <div class="rgc-gap-val" id="r-gap">—</div>
-      </div>
-      <div class="rgc-gap-label" id="r-gap-label">Différence de CA entre site non optimisé et optimisé</div>
-    </div>
-  </div>
+  <div class="grid" id="devis-kpis"></div>
+  <div id="devis-funnel"></div>
+  <script src="assets/js/devis.js"></script>
+  <script>
+  (function(){
+    function go(){
+      if(!window.Devis) return setTimeout(go,50);
+      var h=Devis.load(), r=Devis.compute(h);
+      document.getElementById('devis-kpis').innerHTML=
+        '<div class="kcard teal"><div class="kcard-num"><span class="kcard-val">'+Devis.eur(r.couts12)+'</span></div><div class="kcard-label">Coût total 12 mois (devis, hypothèse)</div></div>'+
+        '<div class="kcard blue"><div class="kcard-num"><span class="kcard-val">'+Devis.eur(r.ca12)+'</span></div><div class="kcard-label">CA attendu HT (hypothèse)</div></div>'+
+        '<div class="kcard amber"><div class="kcard-num"><span class="kcard-val">'+Devis.fmt(r.contrats12)+'</span></div><div class="kcard-label">Contrats signés / 12 mois (hypothèse)</div></div>'+
+        '<div class="kcard purple"><div class="kcard-num"><span class="kcard-val">'+Devis.fmt(r.pointMort)+'</span></div><div class="kcard-label">Point mort (contrats, hypothèse)</div></div>';
+      var steps=[['Organismes contactés',r.rows.reduce(function(s,x){return s+x.contactes},0)],['Contacts vérifiés',r.rows.reduce(function(s,x){return s+x.verifies},0)],['Réponses',r.rows.reduce(function(s,x){return s+x.reponses},0)],['RDV',r.rows.reduce(function(s,x){return s+x.rdvs},0)],['RDV qualifiés',r.rdvQual12],['Contrats',r.contrats12]];
+      var max=Math.max.apply(null,steps.map(function(s){return s[1]}).concat([1]));
+      document.getElementById('devis-funnel').innerHTML=steps.map(function(s,i){
+        return '<p style="margin:6px 0"><span style="display:inline-block;min-width:44%;font-weight:600">'+s[0]+'</span> <span style="display:inline-block;width:'+Math.max(4,80*s[1]/max)+'%;background:#ff5c00;color:#fff;border-radius:6px;padding:2px 8px">'+Devis.fmt(s[1])+'</span></p>';
+      }).join('')+'<p class="sub">Entonnoir 12 mois — hypothèses du scénario courant. Édition : <a href="devis.html?'+Devis.toQuery(h)+'">devis.html</a>.</p>';
+    }
+    go();
+  })();
+  </script>
 </div>
-
-<script>
-function fmt(n) { return n.toLocaleString('fr-FR') + ' €'; }
-function fmtN(n) { return n.toLocaleString('fr-FR'); }
-
-function calc() {
-  const visitors = +document.getElementById('visitors').value;
-  const acv = +document.getElementById('acv').value;
-  const closing = +document.getElementById('closing').value / 100;
-  const friction = +document.getElementById('friction').value / 100;
-  const cvrLow = +document.getElementById('cvr-low').value / 100;
-  const cvrHigh = +document.getElementById('cvr-high').value / 100;
-
-  document.getElementById('v-visitors').textContent = fmtN(visitors);
-  document.getElementById('v-acv').textContent = fmtN(acv) + ' €';
-  document.getElementById('v-closing').textContent = Math.round(closing * 100) + ' %';
-  document.getElementById('v-friction').textContent = Math.round(friction * 100) + ' %';
-  document.getElementById('v-cvr-low').textContent = (cvrLow * 100).toFixed(1).replace('.',',') + ' %';
-  document.getElementById('v-cvr-high').textContent = (cvrHigh * 100).toFixed(1).replace('.',',') + ' %';
-
-  const leadsLow = Math.round(visitors * cvrLow);
-  const leadsHigh = Math.round(visitors * cvrHigh);
-  const dealsLow = Math.round(leadsLow * closing);
-  const dealsHigh = Math.round(leadsHigh * closing);
-  const caLow = dealsLow * acv * 12;
-  const caHigh = dealsHigh * acv * 12;
-  const frictionLoss = Math.round(caLow * friction);
-  const gap = caHigh - caLow;
-
-  document.getElementById('r-ca-low').textContent = fmt(caLow);
-  document.getElementById('r-leads-low').textContent = fmtN(leadsLow) + ' leads/mois · ' + fmtN(dealsLow) + ' deals/mois';
-  document.getElementById('r-ca-high').textContent = fmt(caHigh);
-  document.getElementById('r-leads-high').textContent = fmtN(leadsHigh) + ' leads/mois · ' + fmtN(dealsHigh) + ' deals/mois';
-  document.getElementById('r-friction-loss').textContent = '−' + fmt(frictionLoss) + ' de CA perdu / an à cause de la friction';
-  document.getElementById('bar-friction').style.width = Math.min(100, Math.round(friction * 100)) + '%';
-  document.getElementById('r-gap').textContent = fmt(gap);
-  document.getElementById('r-gap-label').textContent = 'soit ' + fmt(gap / 12) + '/mois de CA non généré';
-}
-
-calc();
-</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

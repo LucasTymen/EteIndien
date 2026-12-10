@@ -39,178 +39,42 @@ canvas-wrap{position:relative;width:100%;}
 </style>
 </head>
 <body>
-<nav class="oppy-lvh-nav" aria-label="Navigation LPPP ETEINDIEN">
-  <a class="oppy-lvh-brand" href="../">← Accueil LPPP</a>
-  <a href="../#infographies-audit">Section dashboard</a>
-  <a href="infographies-oppy-ai.html">Kit 8 composants</a>
-  <a href="positionnement-marketing.html">Positionnement</a>
-  <a href="dossier-documentaire.html">Rapport</a>
+<nav class="oppy-lvh-nav" aria-label="Navigation kit">
+  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
+  <a href="livre-blanc.html">Livre blanc</a>
+  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
+  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
+  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
+  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
+  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
+  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
+  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
+  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
+  <a href="simulateur.html">Simulateur</a>
+  <a href="devis.html">Devis</a>
+  <a href="plan-action.html">Plan 90 j</a>
+  <a href="dossier-documentaire.html">Sources</a>
 </nav>
 <div class="wrap">
-  <div class="badge"><span class="badge-dot"></span>Benchmark concurrentiel · 6 acteurs</div>
-  <h2>Toile d'araignée — positionnement comparatif</h2>
-  <p class="sub">ETEINDIEN vs 5 concurrents · 7 axes d'évaluation · cliquez sur un acteur pour l'isoler</p>
-
-  <div class="main-layout">
-    <div class="chart-card">
-      <div style="position:relative;width:100%;height:420px;"><canvas id="spider"></canvas></div>
-      <div class="axis-toggle" id="axis-toggle"></div>
-    </div>
-    <div class="legend-col" id="legend-col"></div>
+  <div class="header">
+    <div class="badge"><span class="badge-dot"></span>Cartographie concurrentielle · qualitative</div>
+    <h2>Acteurs et axes documentables</h2>
+    <p class="sub"><strong>Matrice qualitative</strong> : aucune coordonnée ni note tant que les axes ne sont pas mesurés (« à mesurer »). Relié au <a href="livre-blanc.html#ch8">chapitre 8 (concurrence)</a>.</p>
   </div>
+  <h2>Acteurs</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+    <thead><tr><th>Acteur</th><th>Type</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Été Indien</strong></td><td>— (cible)</td><td>Opérateur de programmes APA seniors, présentiel + distanciel</td></tr>
+      <tr><td>Siel Bleu</td><td>Concurrent direct</td><td>Prévention sport-santé seniors</td></tr>
+      <tr><td>HappyVisio</td><td>Concurrent partiel</td><td>Distanciel, prévention santé</td></tr>
+      <tr><td>Associations locales</td><td>Concurrent / partenaire possible</td><td>Substituts gratuits possibles</td></tr>
+      <tr><td>Maisons Sport-Santé</td><td>Partenaire possible</td><td>Dispositif national sport-santé</td></tr>
+    </tbody>
+  </table>
+  <h2>Axes documentables (à mesurer)</h2>
+  <ul><li>Présentiel / distanciel</li><li>Spécialisation senior (55+)</li><li>Couverture territoriale</li><li>Accompagnement institutionnel (financements)</li><li>Mesure d'impact</li></ul>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<script>
-const axes=['Conformité RSE','Multicanalité IA','Joignabilité','Agilité stack','Proximité SLA','Innovation produit','Scalabilité'];
-
-const actors=[
-  {
-    name:'EteIndien',
-    short:'ETE',
-    data:[5,5,4,2,5,4,3],
-    color:'#1D9E75',
-    bg:'rgba(29,158,117,0.12)',
-    desc:'Leader conformité & SLA · Agilité à renforcer',
-    scores:['RSE ★★★★★','IA ★★★★★','SLA ★★★★★']
-  },
-  {
-    name:'Twilio',
-    short:'TWL',
-    data:[3,4,5,5,2,5,5],
-    color:'#378ADD',
-    bg:'rgba(55,138,221,0.09)',
-    desc:'Leader tech & scale · Faible accompagnement',
-    scores:['Tech ★★★★★','Scale ★★★★★','SLA ★★']
-  },
-  {
-    name:'Vonage',
-    short:'VON',
-    data:[3,3,5,4,2,4,5],
-    color:'#85B7EB',
-    bg:'rgba(133,183,235,0.08)',
-    desc:'CPaaS global · Infra solide · Peu diff. IA',
-    scores:['Infra ★★★★★','IA ★★★','SLA ★★']
-  },
-  {
-    name:'Brevo',
-    short:'BRV',
-    data:[2,2,3,5,3,2,4],
-    color:'#EF9F27',
-    bg:'rgba(239,159,39,0.09)',
-    desc:'Mass market · Très agile · Limité GC',
-    scores:['Stack ★★★★★','GC ★★','IA ★★']
-  },
-  {
-    name:'HubSpot',
-    short:'HUB',
-    data:[2,2,3,4,3,3,4],
-    color:'#FAC775',
-    bg:'rgba(250,199,117,0.08)',
-    desc:'CRM + Marketing · SMB · Peu multicanal IA',
-    scores:['CRM ★★★★','IA ★★','GC ★★']
-  },
-  {
-    name:'Premières Lignes',
-    short:'PL',
-    data:[4,2,3,2,4,2,2],
-    color:'#9c9a92',
-    bg:'rgba(156,154,146,0.08)',
-    desc:'Agence flux · GC · Non SaaS scalable',
-    scores:['GC ★★★★','Scale ★★','IA ★★']
-  },
-];
-
-let activeActors=new Set(actors.map((_,i)=>i));
-let activeAxes=new Set(axes.map((_,i)=>i));
-
-const legendEl=document.getElementById('legend-col');
-actors.forEach((a,i)=>{
-  const card=document.createElement('div');
-  card.className='legend-card active';
-  card.style.borderLeftColor=a.color;
-  card.style.borderLeftWidth='3px';
-  card.innerHTML=`<div class="legend-header"><span class="legend-swatch" style="background:${a.color};"></span><span class="legend-name" style="color:${a.color};">${a.name}</span></div>
-  <div class="legend-desc">${a.desc}</div>
-  <div class="legend-scores">${a.scores.map(s=>`<span class="legend-score" style="background:${a.bg};color:${a.color};">${s}</span>`).join('')}</div>`;
-  card.addEventListener('click',()=>{
-    if(activeActors.has(i)&&activeActors.size===1)return;
-    if(activeActors.has(i)){activeActors.delete(i);card.classList.remove('active');card.style.opacity='.45';}
-    else{activeActors.add(i);card.classList.add('active');card.style.opacity='1';}
-    updateChart();
-  });
-  legendEl.appendChild(card);
-});
-
-const axisToggle=document.getElementById('axis-toggle');
-axes.forEach((ax,i)=>{
-  const btn=document.createElement('button');
-  btn.className='axis-btn on';
-  btn.textContent=ax;
-  btn.addEventListener('click',()=>{
-    if(activeAxes.has(i)&&activeAxes.size<=3)return;
-    if(activeAxes.has(i)){activeAxes.delete(i);btn.classList.remove('on');}
-    else{activeAxes.add(i);btn.classList.add('on');}
-    updateChart();
-  });
-  axisToggle.appendChild(btn);
-});
-
-const isDark=true;
-const gridC='rgba(255,255,255,0.07)';
-const tickC='rgba(255,255,255,0.3)';
-const lblC='#9c9a92';
-
-function buildDatasets(){
-  const axIdxs=[...activeAxes].sort((a,b)=>a-b);
-  const labels=axIdxs.map(i=>axes[i]);
-  const datasets=actors.filter((_,i)=>activeActors.has(i)).map(a=>({
-    label:a.name,
-    data:axIdxs.map(i=>a.data[i]),
-    borderColor:a.color,
-    backgroundColor:a.bg,
-    borderWidth:2,
-    pointBackgroundColor:a.color,
-    pointRadius:4,
-    pointHoverRadius:6,
-  }));
-  return{labels,datasets};
-}
-
-const ctx=document.getElementById('spider').getContext('2d');
-const chart=new Chart(ctx,{
-  type:'radar',
-  data:buildDatasets(),
-  options:{
-    responsive:true,
-    maintainAspectRatio:false,
-    plugins:{
-      legend:{display:false},
-      tooltip:{
-        callbacks:{
-          label:ctx=>`${ctx.dataset.label}: ${ctx.raw}/5`
-        }
-      }
-    },
-    scales:{
-      r:{
-        min:0,max:5,
-        ticks:{stepSize:1,color:tickC,font:{size:10},backdropColor:'transparent'},
-        grid:{color:gridC},
-        angleLines:{color:gridC},
-        pointLabels:{color:lblC,font:{size:11,weight:'600'}}
-      }
-    }
-  }
-});
-
-function updateChart(){
-  const{labels,datasets}=buildDatasets();
-  chart.data.labels=labels;
-  chart.data.datasets=datasets;
-  chart.update();
-}
-</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

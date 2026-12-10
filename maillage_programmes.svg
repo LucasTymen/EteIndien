@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Schéma conceptuel du maillage programmes, publics, territoires, preuves">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <g font-family="Rubik,Arial,sans-serif" font-size="13" fill="#3f444a">
+    <rect x="230" y="20" width="180" height="46" rx="10" fill="#ff5c00"/>
+    <text x="320" y="48" text-anchor="middle" fill="#fff" font-weight="700">Accueil (hub)</text>
+    <rect x="40" y="120" width="150" height="46" rx="10" fill="#fff" stroke="#ff5c00"/>
+    <text x="115" y="148" text-anchor="middle">Programmes</text>
+    <rect x="245" y="120" width="150" height="46" rx="10" fill="#fff" stroke="#ff5c00"/>
+    <text x="320" y="148" text-anchor="middle">Publics (B2B)</text>
+    <rect x="450" y="120" width="150" height="46" rx="10" fill="#fff" stroke="#ff5c00"/>
+    <text x="525" y="148" text-anchor="middle">Territoires</text>
+    <rect x="245" y="230" width="150" height="46" rx="10" fill="#fff" stroke="#5c6873"/>
+    <text x="320" y="258" text-anchor="middle">Preuves d'impact</text>
+    <g stroke="#5c6873" stroke-width="1.5" fill="none">
+      <path d="M320 66 L115 120"/><path d="M320 66 L320 120"/><path d="M320 66 L525 120"/>
+      <path d="M190 143 L245 143"/><path d="M395 143 L450 143"/>
+      <path d="M320 166 L320 230"/><path d="M115 166 L320 230"/><path d="M525 166 L320 230"/>
+    </g>
+    <text x="320" y="340" text-anchor="middle" fill="#5c6873">Schéma conceptuel — à valider ; aucun audit SEO présenté comme effectué.</text>
+  </g>
+</svg>

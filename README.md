@@ -1,28 +1,34 @@
-# Landing EteIndien — double template (LPPP)
+# EteIndien — Livre blanc augmenté V0.1 (proposition indépendante Lucas Tymen)
 
-Double du projet **LPPP-OppyAI** (`deploy/static-oppy-ai-vercel/`, déployé sur
-https://lppp-oppy-h9f4q3pxm-lucas-tymens-projects.vercel.app/) pour le nouveau projet **EteIndien**.
+Site statique du projet **EteIndien** (destinataire : Benjamin Braquet, Été Indien Éditions).
+**Ce site n'est pas édité par Été Indien Éditions.** Hypothèses chiffrées illustratives.
 
-## Ce qui est repris (template)
+## Pages
 
-- `index.html` : structure complète (thème sombre/cyan, hero Waves Pins, nav, sections 00 → 07, carrousel, modale contact, scripts).
-- Toutes les **infographies** : `01_…` à `09_…`, `competitive_mapping_2d.html`, `infographies-oppy-ai.html`, `infographie-lppp-oppy-ai-7-formats.html`, `positionnement-marketing.html`, `radar_chart_positioning.html`, `revenue_gap_calculator.html`, `reverse_waterfall_funnel.html`, les 2 SVG, `waves-pins-hero.js`.
-- `vercel.json` : config statique (framework null, build vide, output `.`).
+| Page | Rôle |
+|------|------|
+| `index.html` | Accueil + synthèse exécutive (10 points) |
+| `livre-blanc.html` | Livre blanc : 11 parties, 24 chapitres (étude volet 2), sommaire hiérarchique |
+| `simulateur.html` | Simulateur 12 mois (formules du classeur xlsx) |
+| `devis.html` | **Avis chiffré / devis estimatif dynamique** — moteur partagé des infographies |
+| `plan-action.html` | Feuille de route 90 jours + décisions à valider |
+| `dossier-documentaire.html` | Méthode, regard critique, sources S1–S34, contributions brutes |
+| `01…09_*.html`, `kit-infographies.html`, `competitive_mapping_2d.html`, etc. | Infographies (kit) reliées par la barre « avis chiffré » |
 
-## Ce qui n'est PAS repris (contenus)
+## Architecture technique
 
-- **Aucun contenu Oppy** dans `index.html` : tous les textes (hero, enjeux, chiffres clés, roadmap, services, SEO, mission flash…) sont remplacés par des placeholders `[à définir — données EteIndien]`.
-- `rapport.html` exclu (contenu 100 % Oppy) — à produire pour EteIndien.
-- Les pages d'infographie gardent les **visuels/templates** mais leurs **données chiffrées sont encore des échantillons Oppy** (titres rebrandés EteIndien) : à regénérer avec les données EteIndien.
-- Thème (cyan) et noms de classes/fichiers `oppy-*` conservés : c'est le template, à re-thématiser si besoin.
+- `assets/css/site.css` — thème identité ete-indien-editions.fr (orange `#ff5c00`, Fraunces/Rubik) + composants **fiches** (transposition des fiches de programmes `#nos_programmes`).
+- `assets/js/devis.js` — modèle partagé (formules `Simulateur_rentabilite_Ete_Indent.xlsx`), partage query string + localStorage.
+- `assets/js/simulateur.js`, `devis-boot.js`, `devis-sync.js` (barre de liaison dans les infographies), `nav.js`.
+- `contenu/etude-prospection-ete-indien-volet2.md` — **source éditoriale commune** (les pages HTML sont générées depuis cette source).
+- `waves-pins-hero.js`, 2 SVG — composants techniques réutilisables conservés.
 
-## Données du projet
+## Déploiement Vercel
 
-- Dossier contact : `docs/contacts/eteindien/` (JSON squelette `landing-proposition-eteindien.json` à remplir).
-- Registre : entrée `eteindien` dans `docs/contacts/REGISTRE-CONTACTS.md`.
+Repo 100 % statique à la racine : `vercel.json` = `{ "version": 2, "framework": null, "outputDirectory": "." }`.
+Dashboard : Root `./`, Framework **Other**, Build/Install en Override **vide**, Output `.`.
+Voir `VERCEL-CONFIG.md`. Projet : `lppp-ete-indien`.
 
-## Déploiement Vercel (idem Oppy)
+## Hors dépôt
 
-Framework = **Other**, Build Command = vide, Output Directory = `.`.
-Si déploiement depuis le monorepo : Root Directory = `deploy/static-eteindien-vercel`.
-Voir `VERCEL-CONFIG.md` (copié) et `deploy/PUSH-OPPY-AI.md` pour la procédure push (créer un repo dédié type `LPPP_EteIndien` ou Root Directory).
+`AFAC/` (maquettes, étude, simulateur xlsx, contributions brutes) est ignoré via `.gitignore`.

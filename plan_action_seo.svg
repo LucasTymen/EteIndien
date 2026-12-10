@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="Timeline conceptuelle J+30 J+60 J+90">
+  <rect width="640" height="200" fill="#ffffff"/>
+  <g font-family="Rubik,Arial,sans-serif" font-size="13" fill="#3f444a">
+    <line x1="40" y1="100" x2="600" y2="100" stroke="#d0d7de" stroke-width="2"/>
+    <g stroke="#ff5c00" stroke-width="2"><circle cx="120" cy="100" r="10" fill="#ff5c00"/><circle cx="320" cy="100" r="10" fill="#ff5c00"/><circle cx="520" cy="100" r="10" fill="#ff5c00"/></g>
+    <text x="120" y="70" text-anchor="middle" font-weight="700">J+30</text>
+    <text x="120" y="130" text-anchor="middle">Audit sources &amp; maillage</text>
+    <text x="320" y="70" text-anchor="middle" font-weight="700">J+60</text>
+    <text x="320" y="130" text-anchor="middle">Contenus piliers &amp; preuves</text>
+    <text x="520" y="70" text-anchor="middle" font-weight="700">J+90</text>
+    <text x="520" y="130" text-anchor="middle">Mesure &amp; ajustements</text>
+    <text x="320" y="180" text-anchor="middle" fill="#5c6873">Calendrier conceptuel — aligné sur le plan d'action 90 jours.</text>
+  </g>
+</svg>

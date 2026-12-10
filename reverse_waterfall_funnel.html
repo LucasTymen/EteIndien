@@ -42,105 +42,51 @@ body { margin: 0; background: var(--color-background-primary); color: var(--colo
 </style>
 </head>
 <body>
-
-<div class="wf-wrap">
-<div class="wf-params">
-  <div class="wf-ptitle">Paramètres objectif</div>
-  <div class="wf-row">
-    <span class="wf-lbl">Objectif nouveau CA annuel (€)</span>
-    <input type="range" min="500000" max="5000000" step="100000" value="1000000" id="wf-ca" style="flex:1" oninput="wfCalc()">
-    <span class="wf-val" id="wf-v-ca">1 000 000 €</span>
+<nav class="oppy-lvh-nav" aria-label="Navigation kit">
+  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
+  <a href="livre-blanc.html">Livre blanc</a>
+  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
+  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
+  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
+  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
+  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
+  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
+  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
+  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
+  <a href="simulateur.html">Simulateur</a>
+  <a href="devis.html">Devis</a>
+  <a href="plan-action.html">Plan 90 j</a>
+  <a href="dossier-documentaire.html">Sources</a>
+</nav>
+<div class="wrap">
+  <div class="header">
+    <div class="badge"><span class="badge-dot"></span>Modèle partagé · simulateur/devis</div>
+    <h2>Entonnoir &amp; écarts de revenus — hypothèses du modèle partagé</h2>
+    <p class="sub">Un seul modèle (formules du classeur xlsx) : <a href="simulateur.html">simulateur</a> · <a href="devis.html">avis chiffré</a>. <strong>Hypothèses illustratives étiquetées, pas de données réelles.</strong> Ce bandeau et les valeurs ci-dessous se synchronisent avec toutes les infographies (query string / localStorage).</p>
   </div>
-  <div class="wf-row">
-    <span class="wf-lbl">ACV moyen (€)</span>
-    <input type="range" min="10000" max="200000" step="5000" value="50000" id="wf-acv" style="flex:1" oninput="wfCalc()">
-    <span class="wf-val" id="wf-v-acv">50 000 €</span>
-  </div>
-  <div class="wf-row">
-    <span class="wf-lbl">Taux closing Opport. → Vente (%)</span>
-    <input type="range" min="5" max="50" step="1" value="20" id="wf-r1" style="flex:1" oninput="wfCalc()">
-    <span class="wf-val" id="wf-v-r1">20 %</span>
-  </div>
-  <div class="wf-row">
-    <span class="wf-lbl">Taux SQL → Démo (%)</span>
-    <input type="range" min="10" max="80" step="1" value="50" id="wf-r2" style="flex:1" oninput="wfCalc()">
-    <span class="wf-val" id="wf-v-r2">50 %</span>
-  </div>
-  <div class="wf-row">
-    <span class="wf-lbl">Taux MQL → SQL (%)</span>
-    <input type="range" min="3" max="40" step="1" value="10" id="wf-r3" style="flex:1" oninput="wfCalc()">
-    <span class="wf-val" id="wf-v-r3">10 %</span>
-  </div>
-</div>
-
-<div class="wf-funnel" id="wf-funnel"></div>
-
-<div class="wf-result">
-  <div class="wf-card">
-    <div class="wf-card-lbl">LEADS MQL / MOIS</div>
-    <div class="wf-card-val" id="wf-mql-mo" style="color:#378ADD;">—</div>
-  </div>
-  <div class="wf-card">
-    <div class="wf-card-lbl">VENTES / MOIS</div>
-    <div class="wf-card-val" id="wf-deals-mo" style="color:#1D9E75;">—</div>
-  </div>
-</div>
-</div>
-
-<script>
-function fmtEur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
-function fmtN(n){return Math.round(n).toLocaleString('fr-FR');}
-
-function wfCalc(){
-  const ca=+document.getElementById('wf-ca').value;
-  const acv=+document.getElementById('wf-acv').value;
-  const r1=+document.getElementById('wf-r1').value/100;
-  const r2=+document.getElementById('wf-r2').value/100;
-  const r3=+document.getElementById('wf-r3').value/100;
-
-  document.getElementById('wf-v-ca').textContent=fmtEur(ca);
-  document.getElementById('wf-v-acv').textContent=fmtEur(acv);
-  document.getElementById('wf-v-r1').textContent=Math.round(r1*100)+' %';
-  document.getElementById('wf-v-r2').textContent=Math.round(r2*100)+' %';
-  document.getElementById('wf-v-r3').textContent=Math.round(r3*100)+' %';
-
-  const deals=ca/acv;
-  const opps=deals/r1;
-  const sqls=opps/r2;
-  const mqls=sqls/r3;
-
-  const stages=[
-    {name:'Ventes (Closed Won)',val:deals,color:'#085041',text:'#9FE1CB',rate:''},
-    {name:'Opportunités (négociation)',val:opps,color:'#0F6E56',text:'#9FE1CB',rate:Math.round(r1*100)+'% closing'},
-    {name:'Démos / SQL',val:sqls,color:'#185FA5',text:'#B5D4F4',rate:Math.round(r2*100)+'% transfo'},
-    {name:'Leads MQL (bruts)',val:mqls,color:'#0C447C',text:'#85B7EB',rate:Math.round(r3*100)+'% qualif'}
-  ];
-
-  const maxVal=mqls;
-  const minPct=18;
-  let html='';
-  stages.forEach((s,i)=>{
-    const pct=Math.max(minPct,Math.round((s.val/maxVal)*100));
-    html+=`<div class="wf-stage">
-      <span class="wf-stage-name">${s.name}</span>
-      <div class="wf-bar-wrap">
-        <div class="wf-bar" style="width:${pct}%;background:${s.color};">
-          <span class="wf-bar-label" style="color:${s.text};">${fmtN(s.val)}</span>
-          <span class="wf-bar-count" style="color:${s.text};">${i===0?'/ an':i===3?'/ an':''}</span>
-        </div>
-      </div>
-      <span class="wf-rate">${s.rate}</span>
-    </div>`;
-    if(i<stages.length-1){
-      html+=`<div class="wf-stage"><span class="wf-stage-name"></span><div style="padding-left:8px;font-size:18px;color:var(--color-text-secondary);">↓</div><span class="wf-rate"></span></div>`;
+  <div class="grid" id="devis-kpis"></div>
+  <div id="devis-funnel"></div>
+  <script src="assets/js/devis.js"></script>
+  <script>
+  (function(){
+    function go(){
+      if(!window.Devis) return setTimeout(go,50);
+      var h=Devis.load(), r=Devis.compute(h);
+      document.getElementById('devis-kpis').innerHTML=
+        '<div class="kcard teal"><div class="kcard-num"><span class="kcard-val">'+Devis.eur(r.couts12)+'</span></div><div class="kcard-label">Coût total 12 mois (devis, hypothèse)</div></div>'+
+        '<div class="kcard blue"><div class="kcard-num"><span class="kcard-val">'+Devis.eur(r.ca12)+'</span></div><div class="kcard-label">CA attendu HT (hypothèse)</div></div>'+
+        '<div class="kcard amber"><div class="kcard-num"><span class="kcard-val">'+Devis.fmt(r.contrats12)+'</span></div><div class="kcard-label">Contrats signés / 12 mois (hypothèse)</div></div>'+
+        '<div class="kcard purple"><div class="kcard-num"><span class="kcard-val">'+Devis.fmt(r.pointMort)+'</span></div><div class="kcard-label">Point mort (contrats, hypothèse)</div></div>';
+      var steps=[['Organismes contactés',r.rows.reduce(function(s,x){return s+x.contactes},0)],['Contacts vérifiés',r.rows.reduce(function(s,x){return s+x.verifies},0)],['Réponses',r.rows.reduce(function(s,x){return s+x.reponses},0)],['RDV',r.rows.reduce(function(s,x){return s+x.rdvs},0)],['RDV qualifiés',r.rdvQual12],['Contrats',r.contrats12]];
+      var max=Math.max.apply(null,steps.map(function(s){return s[1]}).concat([1]));
+      document.getElementById('devis-funnel').innerHTML=steps.map(function(s,i){
+        return '<p style="margin:6px 0"><span style="display:inline-block;min-width:44%;font-weight:600">'+s[0]+'</span> <span style="display:inline-block;width:'+Math.max(4,80*s[1]/max)+'%;background:#ff5c00;color:#fff;border-radius:6px;padding:2px 8px">'+Devis.fmt(s[1])+'</span></p>';
+      }).join('')+'<p class="sub">Entonnoir 12 mois — hypothèses du scénario courant. Édition : <a href="devis.html?'+Devis.toQuery(h)+'">devis.html</a>.</p>';
     }
-  });
-  document.getElementById('wf-funnel').innerHTML=html;
-  document.getElementById('wf-mql-mo').textContent=fmtN(mqls/12)+' / mois';
-  document.getElementById('wf-deals-mo').textContent=fmtN(deals/12)+' / mois';
-}
-wfCalc();
-</script>
+    go();
+  })();
+  </script>
+</div>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>
