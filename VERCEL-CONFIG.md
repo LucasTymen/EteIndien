@@ -1,4 +1,4 @@
-# Config Vercel — LucasTymen/EteIndent (site 100 % statique, racine du repo)
+# Config Vercel — LucasTymen/EteIndien (site 100 % statique, racine du repo)
 
 Le repo ne contient **aucun framework** (pas de package.json) : Vercel doit servir
 les fichiers statiques tels quels, **sans build**.
@@ -18,7 +18,7 @@ les fichiers statiques tels quels, **sans build**.
   Vercel les ignore ou échoue dessus — d'où les déploiements qui tente un build.
 - `outputDirectory: "."` = racine du repo.
 
-## Réglages dashboard (New Project → import LucasTymen/EteIndent)
+## Réglages dashboard (New Project → import LucasTymen/EteIndien)
 
 | Paramètre | Valeur |
 |-----------|--------|
