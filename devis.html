@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Avis chiffré / devis estimatif — moteur partagé des infographies du livre blanc Été Indien. Hypothèses illustratives.">
+<title>Devis — avis chiffré | Livre blanc augmenté — Lucas Tymen × Été Indien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .funnel-bar { height: 34px; border-radius: 6px; background: var(--ei-orange); color: #fff; display: flex; align-items: center; padding: 0 12px; font-weight: 600; margin: 6px 0; min-width: 90px; transition: width .3s; }
+  .funnel-bar.alt { background: var(--ei-slate); }
+  .chart-wrap { background: #fff; border: 1px solid var(--ei-border); border-radius: var(--ei-radius); padding: 18px; margin: 14px 0; }
+  .infog-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .infog-links a { border: 1px solid var(--ei-border); border-radius: var(--ei-radius-btn); padding: 6px 12px; text-decoration: none; color: var(--ei-ink); font-size: .9rem; background: #fff; }
+  .infog-links a:hover { border-color: var(--ei-orange); color: var(--ei-orange-ink); }
+  .mois-bar { height: 14px; border-radius: 4px; margin: 3px 0; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Été <em>Indien</em></span>
+      <span class="brand-sub">Étude indépendante — Lucas Tymen</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principale" aria-label="Ouvrir le menu"><span class="bars" aria-hidden="true"></span></button>
+    <nav class="main-nav" id="nav-principale" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="livre-blanc.html">Livre blanc</a></li>
+        <li><a href="simulateur.html">Simulateur</a></li>
+        <li><a href="plan-action.html">Plan d'action</a></li>
+        <li><a href="dossier-documentaire.html">Dossier documentaire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<p class="eyebrow">Livre blanc · Partie 8 — Budget et rentabilité · Avis chiffré</p>
+<h1>Devis estimatif — avis chiffré dynamique</h1>
+<p class="lead">Toutes les infographies du kit partagent ce modèle : modifier une hypothèse ici met à jour l'avis chiffré, puis se propage aux autres pages via l'URL (query string) et le stockage local. Formules identiques au classeur <code>Simulateur_rentabilite_Ete_Indien.xlsx</code>.</p>
+<div class="notice"><strong>Hypothèses illustratives, non des prévisions.</strong> Aucune valeur n'est une donnée réelle d'Été Indien. Le devis final se calque sur les prix, taux et coûts réels à valider avec Benjamin (chapitres 21–22).</div>
+
+<div class="layout">
+  <aside class="sommaire" aria-label="Hypothèses du devis">
+    <p><label for="scenario">Scénario du classeur
+      <select id="scenario">
+        <option value="prudent">Prudent</option>
+        <option value="central" selected>Central</option>
+        <option value="ambitieux">Ambitieux</option>
+      </select></label></p>
+    <form id="devis-form" onsubmit="return false">
+      <details open><summary>Entonnoir (par mois)</summary><div id="params-funnel"></div></details>
+      <details open><summary>Économie par contrat</summary><div id="params-eco"></div></details>
+      <details open><summary>Coûts (le devis)</summary><div id="params-couts"></div></details>
+      <p><button class="button" id="btn-save" type="button">Mémoriser & propager</button></p>
+    </form>
+    <p class="infog-links" id="kit-links" aria-label="Infographies liées"></p>
+  </aside>
+  <div>
+    <h2>Avis chiffré (12 mois)</h2>
+    <div data-devis-summary id="devis-summary"></div>
+
+    <h2>Infographies dynamiques liées</h2>
+    <p>Chaque visuel ci-dessous est recalculé à partir des mêmes hypothèses ; les pages détail du kit s'ouvrent avec ces mêmes paramètres.</p>
+    <div class="infog-links" id="kit-links-2"></div>
+
+    <div class="chart-wrap" id="chart-funnel">
+      <h3>Entonnoir commercial (12 mois)</h3>
+      <div id="funnel"></div>
+    </div>
+
+    <div class="chart-wrap" id="chart-mensuel">
+      <h3>Résultat cumulé par mois</h3>
+      <div id="mensuel"></div>
+      <div id="table-mois" style="overflow-x:auto"></div>
+    </div>
+
+    <div class="chart-wrap" id="chart-sensi">
+      <h3>Sensibilité du point mort</h3>
+      <div id="sensi"></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>Proposition indépendante de Lucas Tymen</strong> — ce site n'est pas édité par Été Indien Éditions. Les hypothèses chiffrées sont illustratives et ne sont pas des données réelles de l'entreprise. Sources et méthode : <a href="dossier-documentaire.html">dossier documentaire</a>.</p>
+    <p>Lucas Tymen · Growth Engineer · Décembre 2026</p>
+  </div>
+</footer>
+<script src="assets/js/devis.js"></script>
+<script src="assets/js/nav.js"></script>
+<script>
+(function () {
+  var GROUPS = { 'params-funnel': ['org','verif','reponse','rdv','qual','conv','delai','montee'],
+                 'params-eco': ['panier','marge','duree'],
+                 'params-couts': ['outils','cvar','heures','coutH','autres','setup'] };
+  var h = Devis.load();
+  // construit le formulaire
+  Object.keys(GROUPS).forEach(function (gid) {
+    var box = document.getElementById(gid);
+    GROUPS[gid].forEach(function (k) {
+      var p = Devis.PARAMS.filter(function (x) { return x[0] === k; })[0];
+      var lab = document.createElement('label');
+      lab.textContent = p[1];
+      var inp = document.createElement('input');
+      inp.type = 'number'; inp.id = 'p-' + k; inp.step = (p[2] < 10 ? 0.01 : 1); inp.min = p[4];
+      inp.value = h[k];
+      inp.addEventListener('input', function () { h[k] = parseFloat(inp.value); refresh(); });
+      lab.appendChild(inp); box.appendChild(lab);
+    });
+  });
+  document.getElementById('scenario').addEventListener('change', function () {
+    var s = Devis.SCENARIOS[this.value]; if (!s) return;
+    Object.keys(s).forEach(function (k) { h[k] = s[k]; var el = document.getElementById('p-' + k); if (el) el.value = s[k]; });
+    refresh();
+  });
+  document.getElementById('btn-save').addEventListener('click', function () {
+    Devis.save(h);
+    var q = Devis.toQuery(h);
+    ['kit-links', 'kit-links-2'].forEach(function (id) {
+      document.querySelectorAll('#' + id + ' a').forEach(function (a) {
+        var base = a.getAttribute('href').split('?')[0];
+        a.setAttribute('href', base + '?' + q);
+      });
+    });
+    history.replaceState(null, '', '?' + q);
+    refresh();
+  });
+
+  var KIT = [['02_revenue_gap_calculator.html','02 — Revenue gap'],['03_chiffres_cles.html','03 — Chiffres clés'],['04_dashboard_strategique.html','04 — Dashboard'],['07_reverse_waterfall_native.html','07 — Waterfall'],['08_radar_positionnement.html','08 — Radar'],['simulateur.html','Simulateur complet'],['livre-blanc.html#partie-8','Livre blanc · partie 8']];
+  ['kit-links', 'kit-links-2'].forEach(function (id) {
+    var box = document.getElementById(id);
+    KIT.forEach(function (k) {
+      var a = document.createElement('a');
+      a.href = k[0] + '?' + Devis.toQuery(h); a.textContent = k[1];
+      box.appendChild(a);
+    });
+  });
+
+  function refresh() {
+    var r = Devis.compute(h);
+    Devis.renderSummary(document.getElementById('devis-summary'), h, r);
+    // entonnoir 12 mois
+    var max = Math.max(r.rows.reduce(function (s, x) { return Math.max(s, x.contactes); }, 0), 1);
+    var steps = [['Organismes contactés', r.rows.reduce(function (s, x) { return s + x.contactes; }, 0), false],
+                 ['Contacts vérifiés', r.rows.reduce(function (s, x) { return s + x.verifies; }, 0), true],
+                 ['Réponses', r.rows.reduce(function (s, x) { return s + x.reponses; }, 0), false],
+                 ['Rendez-vous', r.rows.reduce(function (s, x) { return s + x.rdvs; }, 0), true],
+                 ['RDV qualifiés', r.rdvQual12, false],
+                 ['Contrats signés', r.contrats12, true]];
+    document.getElementById('funnel').innerHTML = steps.map(function (s) {
+      return '<div class="funnel-bar' + (s[2] ? ' alt' : '') + '" style="width:' + Math.max(8, 100 * s[1] / max) + '%">' + s[0] + ' : ' + Devis.fmt(s[1]) + '</div>';
+    }).join('');
+    // barres mensuelles résultat cumulé
+    var m = r.rows.map(function (x) { return x.cumule; });
+    var lo = Math.min.apply(null, m.concat([0])), hi = Math.max.apply(null, m.concat([1]));
+    document.getElementById('mensuel').innerHTML = r.rows.map(function (x) {
+      var w = Math.abs(x.cumule - lo) / (hi - lo || 1) * 100;
+      var col = x.cumule >= 0 ? 'var(--ei-orange)' : 'var(--ei-slate)';
+      return '<div style="display:flex;align-items:center;gap:8px"><span style="width:52px;font-size:.8rem">M' + x.m + '</span><div style="flex:1;background:var(--ei-bg-soft);border-radius:4px"><div class="mois-bar" style="width:' + Math.max(2, w) + '%;background:' + col + '"></div></div><span style="font-size:.8rem">' + Devis.eur(x.cumule) + '</span></div>';
+    }).join('') + '<p style="font-size:.8rem;color:var(--ei-muted)">Barre orange = cumul ≥ 0 (rentabilité atteinte' + (r.moisPositif !== 'non atteint sur 12 mois' ? ' au mois ' + r.moisPositif : ' non atteinte sur 12 mois') + ').</p>';
+    // table mensuelle
+    document.getElementById('table-mois').innerHTML = '<table><thead><tr><th>Mois</th><th>Contactés</th><th>RDV qual.</th><th>Contrats</th><th>CA</th><th>Marge</th><th>Coûts</th><th>Résultat</th><th>Cumul</th></tr></thead><tbody>' +
+      r.rows.map(function (x) { return '<tr><td>' + x.m + '</td><td>' + Devis.fmt(x.contactes, 1) + '</td><td>' + Devis.fmt(x.g) + '</td><td>' + Devis.fmt(x.contrats) + '</td><td>' + Devis.fmt(x.ca, 0) + ' €</td><td>' + Devis.fmt(x.marge, 0) + ' €</td><td>' + Devis.fmt(x.couts, 0) + ' €</td><td>' + Devis.fmt(x.resultat, 0) + ' €</td><td>' + Devis.fmt(x.cumule, 0) + ' €</td></tr>'; }).join('') + '</tbody></table>';
+    // sensibilités
+    document.getElementById('sensi').innerHTML = '<table><thead><tr><th>Variation</th><th>Contrats nécessaires (point mort)</th></tr></thead><tbody>' +
+      r.sensibilites.map(function (s) { return '<tr><td>' + s[0] + '</td><td>' + Devis.fmt(s[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>

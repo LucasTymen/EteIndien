@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Simulateur de rentabilité — transposition des formules du classeur Simulateur_rentabilite_Ete_Indien.xlsx. Hypothèses illustratives, non des prévisions.">
+<title>Simulateur de rentabilité | Livre blanc augmenté — Lucas Tymen × Été Indien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Été <em>Indien</em></span>
+      <span class="brand-sub">Étude indépendante — Lucas Tymen</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-principale" aria-label="Ouvrir le menu"><span class="bars" aria-hidden="true"></span></button>
+    <nav class="main-nav" id="nav-principale" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="livre-blanc.html">Livre blanc</a></li>
+        <li><a href="simulateur.html" aria-current="page">Simulateur</a></li>
+        <li><a href="plan-action.html">Plan d'action</a></li>
+        <li><a href="dossier-documentaire.html">Dossier documentaire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+<p class="eyebrow">Livre blanc · Partie 8 — Budget et rentabilité</p>
+<h1>Simulateur de rentabilité (12 mois)</h1>
+<p class="lead">Transposition fidèle des formules du classeur <code>Simulateur_rentabilite_Ete_Indien.xlsx</code> (onglets <em>Hypotheses</em>, <em>Proj_Prudent / Proj_Central / Proj_Ambitieux</em>, <em>Synthese</em>) : entonnoir mensuel avec montée en charge, délai de signature, coûts humains, point mort et analyses de sensibilité.</p>
+<div class="notice"><strong>Hypothèses illustratives, non des prévisions.</strong> Aucune valeur du classeur n'est une donnée réelle d'Été Indien : elles sont à remplacer par les prix, taux et coûts réels après entretien (cf. chapitre 22 de l'étude et onglet « Lisez-moi » du classeur).</div>
+
+<p>
+  <label for="scenario">Scénario du classeur
+    <select id="scenario">
+      <option value="prudent">Prudent</option>
+      <option value="central" selected>Central</option>
+      <option value="ambitieux">Ambitieux</option>
+    </select>
+  </label>
+</p>
+
+<details open>
+  <summary><strong>Hypothèses modifiables</strong> (les champs se remplissent selon le scénario, puis restent éditables)</summary>
+  <form id="hypotheses" onsubmit="return false">
+    <fieldset>
+      <legend>Entonnoir (régime de croisière, par mois)</legend>
+      <div class="sim-grid">
+        <label>Organismes ciblés contactés / mois <input id="h-org" type="number" min="0" step="1"></label>
+        <label>Part des organismes avec contact vérifié <input id="h-verif" type="number" min="0" max="1" step="0.01"></label>
+        <label>Taux de réponse (sur contacts vérifiés) <input id="h-reponse" type="number" min="0" max="1" step="0.01"></label>
+        <label>Taux de rendez-vous (sur réponses) <input id="h-rdv" type="number" min="0" max="1" step="0.01"></label>
+        <label>Part de rendez-vous qualifiés <input id="h-qual" type="number" min="0" max="1" step="0.01"></label>
+        <label>Conversion RDV qualifié → contrat <input id="h-conv" type="number" min="0" max="1" step="0.01"></label>
+        <label>Délai RDV qualifié → signature (mois, entier) <input id="h-delai" type="number" min="0" step="1"></label>
+        <label>Montée en charge jusqu'au régime de croisière (mois, ≥ 1) <input id="h-montee" type="number" min="1" step="1"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Économie par contrat</legend>
+      <div class="sim-grid">
+        <label>Panier annuel moyen par contrat (€ HT/an) <input id="h-panier" type="number" min="0" step="100"></label>
+        <label>Taux de marge brute <input id="h-marge" type="number" min="0" max="1" step="0.01"></label>
+        <label>Durée moyenne de la relation (années) <input id="h-duree" type="number" min="0" step="0.5"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Coûts</legend>
+      <div class="sim-grid">
+        <label>Outils et données (€/mois) <input id="h-outils" type="number" min="0" step="50"></label>
+        <label>Coût variable par organisme contacté (€) <input id="h-cvar" type="number" min="0" step="0.5"></label>
+        <label>Temps interne consacré (heures/mois) <input id="h-heures" type="number" min="0" step="1"></label>
+        <label>Coût horaire chargé (€/heure) <input id="h-couth" type="number" min="0" step="1"></label>
+        <label>Autres coûts (événements, contenus, juridique…) (€/mois) <input id="h-autres" type="number" min="0" step="50"></label>
+        <label>Mise en place initiale, mois 1 (€) <input id="h-setup" type="number" min="0" step="100"></label>
+      </div>
+    </fieldset>
+    <p><button class="button" id="btn-recalculer" type="button">Recalculer</button></p>
+  </form>
+</details>
+
+<h2>Résultats clés (12 mois)</h2>
+<div class="tiles" id="resume-kpi"></div>
+
+<h2>Synthèse et sensibilité</h2>
+<div id="synthese" class="panel"></div>
+
+<h2>Projection mensuelle</h2>
+<div id="table-mois" style="overflow-x:auto"></div>
+
+<p><small>Formules identiques au classeur : montée en charge <code>MIN(1; m/montée)</code>, contrats signés au mois m = RDV qualifiés du mois <code>m − délai</code> × conversion, CA = contrats actifs × panier / 12, coûts = outils + coût variable × contactés + heures × coût horaire + autres + mise en place au mois 1. Point mort = coûts totaux / (panier × marge × durée). Voir <a href="livre-blanc.html#ch22">chapitre 22</a> et <a href="dossier-documentaire.html">sources</a>.</small></p>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <p><strong>Proposition indépendante de Lucas Tymen</strong> — ce site n'est pas édité par Été Indien Éditions. Les hypothèses chiffrées sont illustratives et ne sont pas des données réelles de l'entreprise. Sources et méthode : <a href="dossier-documentaire.html">dossier documentaire</a>.</p>
+    <p>Lucas Tymen · Growth Engineer · Décembre 2026</p>
+  </div>
+</footer>
+<script src="assets/js/devis.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/simulateur.js"></script>
+</body>
+</html>
