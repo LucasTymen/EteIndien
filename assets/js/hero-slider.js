@@ -74,13 +74,20 @@
     flkty.on('ready', sizeSlider);
     window.addEventListener('resize', function () { flkty.resize(); sizeSlider(); });
 
-    // Spot lumineux de 5 cm (Ø 189 px) suivant la souris sur le logo
+    // Spot lumineux de 5 cm (Ø 189 px) suivant la souris sur le logo.
+    // Chaque couche a ses propres coordonnées relatives à SA boîte, pour un centrage exact.
     var spot = band.querySelector('.hero-logo-spot');
+    var glow = band.querySelector('.hero-logo-glow');
     if (spot && !reduced) {
       band.addEventListener('mousemove', function (e) {
         var r = spot.getBoundingClientRect();
         spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        if (glow) {
+          var g = glow.getBoundingClientRect();
+          glow.style.setProperty('--gx', (e.clientX - g.left) + 'px');
+          glow.style.setProperty('--gy', (e.clientY - g.top) + 'px');
+        }
       }, { passive: true });
     }
   }

@@ -321,19 +321,20 @@ article.chapitre strong { color: var(--ei-ink); }
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
 }
-.hero-band .hero-logo-spot { /* logo : base à 30 % + couche « couleurs vives » révélée par spot souris de 5 cm */
+.hero-band .hero-logo-spot { /* logo : base adoucie + couche « couleurs vives » révélée par spot souris de 5 cm */
   position: absolute; top: clamp(18px, 4vw, 44px); right: 4vw; z-index: 2;
-  width: clamp(84px, 10vw, 128px); aspect-ratio: 1;
+  height: clamp(84px, 10vw, 128px); aspect-ratio: 1; /* dimensionné en hauteur, largeur adaptée */
   --mx: 50%; --my: 50%;
   pointer-events: none;
 }
-.hero-band .hero-logo-spot::before { /* halo dégradé rouge/orange suivant la souris (Ø 5 cm ≈ 189 px) */
-  content: ""; position: absolute; inset: -60%;
-  background: radial-gradient(circle 94.5px at var(--mx) var(--my), rgba(255, 45, 0, 0.4) 0%, rgba(255, 92, 0, 0.18) 55%, transparent 100%);
+.hero-band .hero-logo-glow { /* halo dégradé rouge/orange suivant la souris (Ø 5 cm ≈ 189 px), centré comme le masque */
+  position: absolute; inset: -60%;
+  --gx: 50%; --gy: 50%;
+  background: radial-gradient(circle 94.5px at var(--gx) var(--gy), rgba(255, 45, 0, 0.4) 0%, rgba(255, 92, 0, 0.18) 55%, transparent 100%);
   mix-blend-mode: screen;
 }
 .hero-band .hero-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hero-band .hero-logo--base { opacity: 0.3; filter: grayscale(1); }
+.hero-band .hero-logo--base { opacity: 0.255; filter: grayscale(1); } /* adouci de 15 % (0,30 → 0,255) */
 .hero-band .hero-logo--vivid {
   filter: saturate(1.7) contrast(1.06);
   -webkit-mask-image: radial-gradient(circle 94.5px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
@@ -361,5 +362,6 @@ article.chapitre strong { color: var(--ei-ink); }
   .hero-band {
     background: #10151f url("https://www.ete-indien-editions.fr/wp-content/uploads/Anne-Marie.jpg") center / cover no-repeat;
   }
-  .hero-band .hero-logo--vivid { -webkit-mask-image: none; mask-image: none; opacity: 0.3; filter: grayscale(1); }
+  .hero-band .hero-logo--vivid { -webkit-mask-image: none; mask-image: none; opacity: 0.255; filter: grayscale(1); }
+  .hero-band .hero-logo-glow { display: none; }
 }
