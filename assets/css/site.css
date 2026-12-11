@@ -257,18 +257,22 @@ article.chapitre blockquote { border-left: 3px solid var(--ei-orange); margin: 1
 article.chapitre strong { color: var(--ei-ink); }
 
 /* ============================================================
-   Hero band — slider Flickity avec parallaxe, adapté du CodePen
-   Skoulix/pen/BRJRPd (« Flickity - Hero Slider with Parallax
-   Background Images »), monté UNIQUEMENT dans .hero-band via
-   assets/js/hero-slider.js. Images : visuels des programmes du site
-   officiel ete-indien-editions.fr (#nos_programmes).
-   Voile sombre pour lisibilité, titre Fraunces en capitales.
+   Hero band — carrousel Flickity façon CodePen Skoulix/pen/BRJRPd,
+   monté UNIQUEMENT dans .hero-band via assets/js/hero-slider.js.
+   Images : visuels des programmes du site officiel
+   ete-indien-editions.fr (#nos_programmes). Effet « waouh » :
+   fondu + zoom lent (Ken Burns) sur la slide active, voile sombre,
+   dégradé orange animé fluide, couche de scanlines 2px/2px à 5 %,
+   et logo révélé « couleurs vives » par un spot lumineux de 5 cm
+   qui suit la souris (masque radial). Texte par-dessus, en orange
+   Été Indien. prefers-reduced-motion = image statique.
    ============================================================ */
 .hero-band {
   position: relative; overflow: hidden;
   margin: 0 -4vw 28px; /* annule le padding de main, sans unité vw */
   padding: clamp(64px, 10vw, 130px) 4vw clamp(56px, 8vw, 100px);
-  background: #10151f; /* fond de repli si WebGL indispo */
+  min-height: min(92vh, 860px); /* hauteur de référence pour le slider absolu */
+  background: #10151f; /* fond de repli si images/JS indispos */
   color: #fff;
   border-radius: 0 0 var(--ei-radius) var(--ei-radius);
 }
@@ -276,30 +280,75 @@ article.chapitre strong { color: var(--ei-ink); }
 .hero-band .hero-slide {
   width: 100%; height: 100%;
   background-size: cover; background-position: 50% 50%;
+  opacity: 0; transition: opacity 1.1s ease; /* fondu entre slides */
+}
+.hero-band .hero-slide.is-selected { opacity: 1; animation: hero-kenburns 7s ease-out both; }
+@keyframes hero-kenburns {
+  from { background-size: 106%; }
+  to   { background-size: 118%; }
+}
+.hero-band .hero-sheen { /* dégradé orange animé, fluide, au-dessus des images */
+  position: absolute; inset: -20%; z-index: 0; pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent 30%,
+    rgba(255, 92, 0, 0.28) 45%,
+    rgba(255, 140, 40, 0.18) 55%,
+    transparent 70%);
+  background-size: 300% 300%;
+  animation: hero-sheen 14s ease-in-out infinite alternate;
+  mix-blend-mode: soft-light;
+}
+@keyframes hero-sheen {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
 }
 .hero-band::after { /* voile sombre par-dessus le slider, sous le texte */
   content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(160deg, rgba(10, 14, 22, 0.80) 0%, rgba(16, 21, 31, 0.55) 55%, rgba(16, 21, 31, 0.75) 100%);
+  background: linear-gradient(160deg, rgba(10, 14, 22, 0.78) 0%, rgba(16, 21, 31, 0.5) 55%, rgba(16, 21, 31, 0.72) 100%);
 }
-.hero-band .inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
-.hero-band .eyebrow { color: rgba(255, 255, 255, 0.85); }
+.hero-band .hero-scanlines { /* layer scanlines : 2px noirs / espacement 2px, opacité 5 % */
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
+}
+.hero-band .hero-logo-spot { /* logo : base à 30 % + couche « couleurs vives » révélée par spot souris de 5 cm */
+  position: absolute; top: clamp(18px, 4vw, 44px); right: 4vw; z-index: 2;
+  width: clamp(84px, 10vw, 128px); aspect-ratio: 1;
+  --mx: 50%; --my: 50%;
+  pointer-events: none;
+}
+.hero-band .hero-logo-spot::before { /* halo dégradé rouge/orange suivant la souris (Ø 5 cm ≈ 189 px) */
+  content: ""; position: absolute; inset: -60%;
+  background: radial-gradient(circle 94.5px at var(--mx) var(--my), rgba(255, 45, 0, 0.4) 0%, rgba(255, 92, 0, 0.18) 55%, transparent 100%);
+  mix-blend-mode: screen;
+}
+.hero-band .hero-logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hero-band .hero-logo--base { opacity: 0.3; filter: grayscale(1); }
+.hero-band .hero-logo--vivid {
+  filter: saturate(1.7) contrast(1.06);
+  -webkit-mask-image: radial-gradient(circle 94.5px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+          mask-image: radial-gradient(circle 94.5px at var(--mx) var(--my), #000 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+}
+.hero-band .inner { position: relative; z-index: 2; max-width: 1320px; margin: auto; }
+.hero-band .eyebrow { color: var(--ei-orange); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; }
 .hero-band h1 {
   color: #fff; text-transform: uppercase; letter-spacing: 0.01em;
   font-size: clamp(1.9rem, 4.6vw, 3.6rem); max-width: 20ch;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
-.hero-band h1 em { color: #cfe3f5; font-style: normal; }
+.hero-band h1 em { color: var(--ei-orange); font-style: normal; }
 .hero-band .lead { color: rgba(255, 255, 255, 0.92); font-size: 1.12rem; max-width: 62ch; }
 .hero-band p:not(.eyebrow):not(.lead):not(.hero-cta) { color: rgba(255,255,255,.85); }
 .hero-band .hero-cta { margin-top: 18px; }
-.hero-band .button { background: #fff; color: var(--ei-ink); border-color: #fff; }
-.hero-band .button:hover { background: #f0f0f0; color: var(--ei-ink); border-color: #f0f0f0; }
+.hero-band .button { background: var(--ei-orange); color: #fff; border-color: var(--ei-orange); }
+.hero-band .button:hover { background: var(--ei-orange-dark); color: #fff; border-color: var(--ei-orange-dark); }
 .hero-band .button.secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.75); }
 .hero-band .button.secondary:hover { background: rgba(255, 255, 255, 0.15); color: #fff; border-color: #fff; }
 .hero-band small { color: rgba(255, 255, 255, 0.8); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-band .hero-slider { display: none; }
+  .hero-band .hero-slider, .hero-band .hero-sheen { display: none; }
+  .hero-band .hero-slide { opacity: 1; transition: none; }
   .hero-band {
     background: #10151f url("https://www.ete-indien-editions.fr/wp-content/uploads/Anne-Marie.jpg") center / cover no-repeat;
   }
+  .hero-band .hero-logo--vivid { -webkit-mask-image: none; mask-image: none; opacity: 0.3; filter: grayscale(1); }
 }

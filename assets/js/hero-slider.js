@@ -1,12 +1,14 @@
 /**
- * Hero « slider parallax » — adapté du CodePen Skoulix/pen/BRJRPd
+ * Hero « carrousel » — adapté du CodePen Skoulix/pen/BRJRPd
  * (« Flickity - Hero Slider with Parallax Background Images ») :
- * carrousel Flickity en fond de .hero-band, avec effet parallaxe sur les
- * images de fond via l'événement « scroll » de Flickity (backgroundPosition).
+ * carrousel Flickity en fond de .hero-band, fondu + zoom lent (Ken Burns)
+ * sur la slide active (CSS), dégradé orange animé et couche scanlines.
  * Images : visuels des programmes du site officiel
  * https://www.ete-indien-editions.fr/#nos_programmes (liens <img> de la page).
- * Utilisé UNIQUEMENT pour la section hero (.hero-band).
- * Respecte prefers-reduced-motion (pas d'autoplay ni de parallaxe).
+ * Logo (prif.fr) révélé en « couleurs vives » par un spot de 5 cm (Ø 189 px)
+ * qui suit la souris via un masque radial.
+ * Utilisé UNIQUEMENT pour la section hero (.hero-band), sur les 6 pages.
+ * Respecte prefers-reduced-motion (pas d'autoplay, pas d'animations).
  */
 (function () {
   'use strict';
@@ -16,24 +18,16 @@
     { src: UPLOADS + 'Anne-Marie.jpg', label: 'Anne-Marie' },
     { src: UPLOADS + 'Flamant-Rose.jpg', label: 'Flamant rose' },
     { src: UPLOADS + 'Flash-Mobilite.jpg', label: 'Flash mobilité' },
-    { src: UPLOADS + 'Ma-Nouvelle-Vie-a-Taux-Plein.jpg', label: 'Ma nouvelle vie à taux plein' },
-    { src: UPLOADS + 'Haltere-Fourchette.jpg', label: 'Haltère et fourchette' },
-    { src: UPLOADS + 'Salut-Les-Copains.jpg', label: 'Salut les copains' },
     { src: UPLOADS + 'Mon-Olympe.jpg', label: 'Mon Olympe' },
-    { src: UPLOADS + 'Mon-Couple-sur-son-31.jpg', label: 'Mon couple sur son 31' },
-    { src: UPLOADS + 'Des-Marcheurs-en-Bonne-Compagnie.jpg', label: 'Des marcheurs en bonne compagnie' },
     { src: UPLOADS + 'Ma-demarche-sante.jpg', label: 'Ma démarche santé' },
-    { src: UPLOADS + 'Pleine-Conscience.jpg', label: 'Mon voyage intérieur' },
-    { src: UPLOADS + 'Memhop.jpg', label: 'Mem\'hop' },
-    { src: UPLOADS + 'Mon-ecormarche.jpg', label: 'Mon écomarche' },
-    { src: UPLOADS + 'programType-mvem.png', label: 'Ma Vie en Mouvement' },
     { src: UPLOADS + 'Fais-Bouger-Ton-Quartier.jpg', label: 'Fais bouger ton quartier' },
     { src: UPLOADS + 'Corps-Coeur.jpg', label: 'Corps & Coeur' },
     { src: UPLOADS + 'programType-sj.png', label: 'Seconde Jeunesse' }
   ];
 
   function init() {
-    var container = document.querySelector('.hero-band .hero-slider');
+    var band = document.querySelector('.hero-band');
+    var container = band && band.querySelector('.hero-slider');
     if (!container || typeof Flickity === 'undefined') return;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -57,14 +51,29 @@
       draggable: !reduced
     });
 
-    if (!reduced) {
-      // Parallaxe façon pen BRJRPd : décale le background de chaque slide selon le scroll Flickity
-      flkty.on('scroll', function (progress) {
-        var slides = container.querySelectorAll('.hero-slide');
-        for (var i = 0; i < slides.length; i++) {
-          slides[i].style.backgroundPosition = '50% ' + (50 - progress * 10).toFixed(2) + '%';
-        }
-      });
+    // Hauteur explicite du slider = hauteur du hero (sinon le hero reste noir :
+    // les cellules en height:100% se résolvent à 0 sans hauteur de référence)
+    function sizeSlider() {
+      var h = band.clientHeight;
+      if (!h) return;
+      container.style.height = h + 'px';
+      var vp = container.querySelector('.flickity-viewport');
+      if (vp) vp.style.height = h + 'px';
+      var cells = container.querySelectorAll('.hero-slide');
+      for (var i = 0; i < cells.length; i++) cells[i].style.height = h + 'px';
+    }
+    flkty.on('ready', sizeSlider);
+    sizeSlider();
+    window.addEventListener('resize', function () { flkty.resize(); sizeSlider(); });
+
+    // Spot lumineux de 5 cm (Ø 189 px) suivant la souris sur le logo
+    var spot = band.querySelector('.hero-logo-spot');
+    if (spot && !reduced) {
+      band.addEventListener('mousemove', function (e) {
+        var r = spot.getBoundingClientRect();
+        spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
     }
   }
 
