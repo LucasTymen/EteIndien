@@ -9,9 +9,8 @@
    ============================================================ */
 
 :root {
-  --ei-orange: #ff5c00;        /* accent marque (titres, bordures, grands chiffres) — contraste ~3:1, réservé aux textes larges/gras */
-  --ei-orange-ink: #c24400;    /* variante assombrie pour liens et boutons (texte 16px) — contraste 5,1:1 sur blanc (AA) */
-  --ei-orange-dark: #e04f00;
+  --ei-orange: #ff5c00;        /* orange charte officiel ete-indien-editions.fr (couleur dominante du thème WP) — utilisé partout : liens, boutons, textes */
+  --ei-orange-dark: #e04f00;  /* hover */
   --ei-slate: #5c6873;
   --ei-ink: #3f444a;
   --ei-text: #444444;
@@ -35,7 +34,7 @@ body {
   color: var(--ei-text);
   background: var(--ei-bg);
 }
-a { color: var(--ei-orange-ink); }
+a { color: var(--ei-orange); }
 a:hover { color: var(--ei-slate); }
 
 h1, h2 { font-family: var(--ei-font-heading); letter-spacing: -0.02em; color: var(--ei-ink); }
@@ -84,8 +83,8 @@ small { color: var(--ei-muted); }
   display: block; text-decoration: none; color: var(--ei-ink); font-weight: 500; font-size: 0.95rem;
   padding: 8px 12px; border-radius: var(--ei-radius-btn); border: 1px solid transparent;
 }
-.main-nav a:hover { color: var(--ei-orange-ink); border-color: var(--ei-border); }
-.main-nav a[aria-current="page"] { color: var(--ei-orange-ink); border-color: var(--ei-orange); font-weight: 600; }
+.main-nav a:hover { color: var(--ei-orange); border-color: var(--ei-border); }
+.main-nav a[aria-current="page"] { color: var(--ei-orange); border-color: var(--ei-orange); font-weight: 600; }
 
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
@@ -106,12 +105,12 @@ main { max-width: 1320px; margin: auto; padding: 32px 4vw 64px; }
   text-transform: uppercase; color: var(--ei-slate);
 }
 .button {
-  display: inline-block; background: var(--ei-orange-ink); color: #fff;
+  display: inline-block; background: var(--ei-orange); color: #fff;
   padding: 12px 22px; border-radius: var(--ei-radius-btn); text-decoration: none;
-  font-weight: 600; margin: 12px 10px 0 0; border: 1px solid var(--ei-orange-ink);
+  font-weight: 600; margin: 12px 10px 0 0; border: 1px solid var(--ei-orange);
 }
 .button:hover { background: var(--ei-orange-dark); color: #fff; border-color: var(--ei-orange-dark); }
-.button.secondary { background: #fff; color: var(--ei-orange-ink); }
+.button.secondary { background: #fff; color: var(--ei-orange); }
 .button.secondary:hover { color: var(--ei-slate); border-color: var(--ei-slate); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 26px 0; }
@@ -135,13 +134,13 @@ aside.sommaire {
 }
 aside.sommaire details { margin: 4px 0; }
 aside.sommaire summary { cursor: pointer; font-weight: 700; padding: 8px; border-radius: var(--ei-radius-btn); }
-aside.sommaire summary:hover { color: var(--ei-orange-ink); }
+aside.sommaire summary:hover { color: var(--ei-orange); }
 aside.sommaire a {
   display: block; padding: 5px 8px 5px 14px; font-size: 0.88rem;
   text-decoration: none; color: var(--ei-text); border-left: 2px solid transparent;
 }
-aside.sommaire a:hover { color: var(--ei-orange-ink); }
-aside.sommaire a.active { color: var(--ei-orange-ink); border-left-color: var(--ei-orange); font-weight: 600; }
+aside.sommaire a:hover { color: var(--ei-orange); }
+aside.sommaire a.active { color: var(--ei-orange); border-left-color: var(--ei-orange); font-weight: 600; }
 
 section.part { margin: 40px 0 8px; scroll-margin-top: calc(var(--ei-nav-h) + 24px); }
 section.part > .part-head { border-bottom: 2px solid var(--ei-orange); padding-bottom: 8px; margin-bottom: 8px; }
@@ -200,13 +199,13 @@ output, .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--ei-orange);
 .fiche:hover { border-color: var(--ei-orange); }
 .fiche-icon {
   width: 44px; height: 44px; border-radius: 12px; flex: none;
-  background: rgba(255, 92, 0, 0.12); color: var(--ei-orange-ink);
+  background: rgba(255, 92, 0, 0.12); color: var(--ei-orange);
   display: flex; align-items: center; justify-content: center;
 }
 .fiche-icon svg { width: 24px; height: 24px; }
 .fiche-tag {
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--ei-orange-ink);
+  color: var(--ei-orange);
 }
 .fiche-title { font-family: var(--ei-font-heading); font-size: 1.25rem; font-weight: 700; color: var(--ei-ink); line-height: 1.25; }
 .fiche-sub { font-size: 0.9rem; font-weight: 600; color: var(--ei-slate); }
