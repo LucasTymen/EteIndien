@@ -321,8 +321,8 @@ article.chapitre strong { color: var(--ei-ink); }
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px);
 }
-.hero-band .hero-logo-spot { /* logo : base adoucie + couche « couleurs vives » révélée par spot souris de 5 cm */
-  position: absolute; top: clamp(18px, 4vw, 44px); right: 4vw; z-index: 2;
+.hero-band .hero-logo-spot { /* logo centré en haut du hero : base adoucie + couche « couleurs vives » révélée par spot souris de 5 cm */
+  position: absolute; top: clamp(18px, 4vw, 44px); left: 50%; transform: translateX(-50%); z-index: 2;
   height: clamp(84px, 10vw, 128px); aspect-ratio: 1; /* dimensionné en hauteur, largeur adaptée */
   --mx: 50%; --my: 50%;
   pointer-events: none;
