@@ -4,59 +4,154 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mapping concurrentiel 2D · EteIndien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --color-text-primary: #e8e6de;
-  --color-text-secondary: #9c9a92;
-  --color-background-primary: #0d0f14;
-  --color-background-secondary: #13161e;
-  --color-border-secondary: rgba(255,255,255,0.12);
-  --border-radius-md: 10px;
+:root{
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
 }
 body { margin: 0; background: var(--color-background-primary); color: var(--color-text-primary); font-family: 'Inter', system-ui, sans-serif; padding: 2rem; }
 .oppy-lvh-nav { position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.65rem; margin: -2rem -2rem 1.25rem -2rem; padding: 0.55rem 1rem; border-bottom: 1px solid var(--color-border-secondary); background: rgba(13, 15, 20, 0.94); backdrop-filter: blur(10px); }
 .oppy-lvh-nav a { color: var(--color-text-secondary); text-decoration: none; font-size: 12px; padding: 0.28rem 0.55rem; border-radius: 8px; border: 1px solid transparent; }
 .oppy-lvh-nav a:hover { color: var(--color-text-primary); border-color: var(--color-border-secondary); background: rgba(255,255,255,0.04); }
 .oppy-lvh-nav .oppy-lvh-brand { font-weight: 700; color: var(--color-text-primary); }
+body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
 </style>
 </head>
 <body>
 <nav class="oppy-lvh-nav" aria-label="Navigation kit">
   <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
   <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
   <a href="simulateur.html">Simulateur</a>
   <a href="devis.html">Devis</a>
   <a href="plan-action.html">Plan 90 j</a>
   <a href="dossier-documentaire.html">Sources</a>
+  <a href="kit-infographies.html">Kit infographies</a>
 </nav>
-<div class="wrap">
-  <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Cartographie concurrentielle · qualitative</div>
-    <h2>Acteurs et axes documentables</h2>
-    <p class="sub"><strong>Matrice qualitative</strong> : aucune coordonnée ni note tant que les axes ne sont pas mesurés (« à mesurer »). Relié au <a href="livre-blanc.html#ch8">chapitre 8 (concurrence)</a>.</p>
-  </div>
-  <h2>Acteurs</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-    <thead><tr><th>Acteur</th><th>Type</th><th>Note</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Été Indien</strong></td><td>— (cible)</td><td>Opérateur de programmes APA seniors, présentiel + distanciel</td></tr>
-      <tr><td>Siel Bleu</td><td>Concurrent direct</td><td>Prévention sport-santé seniors</td></tr>
-      <tr><td>HappyVisio</td><td>Concurrent partiel</td><td>Distanciel, prévention santé</td></tr>
-      <tr><td>Associations locales</td><td>Concurrent / partenaire possible</td><td>Substituts gratuits possibles</td></tr>
-      <tr><td>Maisons Sport-Santé</td><td>Partenaire possible</td><td>Dispositif national sport-santé</td></tr>
-    </tbody>
-  </table>
-  <h2>Axes documentables (à mesurer)</h2>
-  <ul><li>Présentiel / distanciel</li><li>Spécialisation senior (55+)</li><li>Couverture territoriale</li><li>Accompagnement institutionnel (financements)</li><li>Mesure d'impact</li></ul>
+
+<div style="padding:1rem 0;">
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;font-size:12px;color:var(--text2);">
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#ff5c00;display:inline-block;"></span>Été Indien (cible)</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#5c6873;display:inline-block;"></span>Siel Bleu</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#8a6fd6;display:inline-block;"></span>HappyVisio</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#e8a13a;display:inline-block;"></span>Associations locales</span>
+  <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:50%;background:#4d9e4d;display:inline-block;"></span>Maisons Sport-Santé</span>
 </div>
+<div style="position:relative;width:100%;height:460px;">
+  <canvas id="mapChart"></canvas>
+</div>
+<div id="map-tooltip" style="display:none;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;color:var(--color-text-primary);position:absolute;pointer-events:none;max-width:200px;z-index:10;"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark=matchMedia('(prefers-color-scheme: dark)').matches;
+const gridC=isDark?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.07)';
+const tickC=isDark?'rgba(255,255,255,0.4)':'rgba(0,0,0,0.4)';
+const lblC=isDark?'#c2c0b6':'#3d3d3a';
+
+const actors=[
+  {label:'Été Indien',x:4.6,y:4.7,r:22,bg:'rgba(255,92,0,0.85)',border:'#c24400',desc:'Opérateur APA seniors · présentiel + distanciel · réseau national (déclaré)'},
+  {label:'Siel Bleu',x:4.0,y:3.6,r:16,bg:'rgba(92,104,115,0.75)',border:'#3f444a',desc:'Concurrent direct · sport-santé seniors'},
+  {label:'HappyVisio',x:3.4,y:4.2,r:14,bg:'rgba(138,111,214,0.7)',border:'#5e4a99',desc:'Concurrent partiel · distanciel'},
+  {label:'Associations locales',x:2.4,y:2.6,r:12,bg:'rgba(232,161,58,0.75)',border:'#a06a1c',desc:'Concurrent / partenaire possible · substituts gratuits'},
+  {label:'Maisons Sport-Santé',x:3.0,y:3.8,r:12,bg:'rgba(77,158,77,0.7)',border:'#3d7a3d',desc:'Partenaire possible · dispositif national'}
+];
+
+const chart=new Chart(document.getElementById('mapChart'),{
+  type:'bubble',
+  data:{
+    datasets: actors.map(a=>({
+      label:a.label,
+      data:[{x:a.x,y:a.y,r:a.r}],
+      backgroundColor:a.bg,
+      borderColor:a.border,
+      borderWidth:1.5
+    }))
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{enabled:false}
+    },
+    scales:{
+      x:{
+        min:1,max:5.4,
+        title:{display:true,text:'Accompagnement institutionnel  →  Aucun → Financement & pilotage',color:lblC,font:{size:12}},
+        grid:{color:gridC},
+        ticks:{color:tickC,font:{size:11},callback:v=>({1:'Aucun',2:'Veille',3:'Accompagnement',4:'Financement clé en main',5:'Pilotage complet'}[v]||'')}
+      },
+      y:{
+        min:1,max:5.4,
+        title:{display:true,text:'Couverture & spécialisation  →  Locale → Nationale 55+',color:lblC,font:{size:12}},
+        grid:{color:gridC},
+        ticks:{color:tickC,font:{size:11},callback:v=>({1:'Locale',2:'Régionale',3:'Nationale généraliste',4:'Nationale 55+',5:'Nationale 55+ hybride'}[v]||'')}
+      }
+    },
+    layout:{padding:{top:20,right:20}}
+  }
+});
+
+const canvas=document.getElementById('mapChart');
+const tooltip=document.getElementById('map-tooltip');
+
+canvas.addEventListener('mousemove',e=>{
+  const rect=canvas.getBoundingClientRect();
+  const pts=chart.getElementsAtEventForMode(e,'nearest',{intersect:true},false);
+  if(pts.length){
+    const idx=pts[0].datasetIndex;
+    const a=actors[idx];
+    tooltip.style.display='block';
+    tooltip.style.left=(e.clientX-rect.left+12)+'px';
+    tooltip.style.top=(e.clientY-rect.top-10)+'px';
+    tooltip.innerHTML=`<div style="font-weight:500;margin-bottom:4px;">${a.label}</div><div style="color:var(--color-text-secondary);">${a.desc}</div>`;
+  } else {
+    tooltip.style.display='none';
+  }
+});
+canvas.addEventListener('mouseleave',()=>{tooltip.style.display='none';});
+
+chart.data.datasets.forEach((ds,i)=>{
+  chart.data.datasets[i]._actorLabel=actors[i].label;
+});
+
+chart.options.animation={onComplete:()=>{
+  const ctx=chart.ctx;
+  ctx.save();
+  chart.data.datasets.forEach((ds,i)=>{
+    const meta=chart.getDatasetMeta(i);
+    if(!meta.hidden&&meta.data[0]){
+      const pt=meta.data[0];
+      const a=actors[i];
+      ctx.fillStyle=isDark?'#e8e6de':'#2C2C2A';
+      ctx.font='500 12px sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(a.label,pt.x,pt.y-a.r-10);
+    }
+  });
+  ctx.restore();
+}};
+chart.update();
+</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

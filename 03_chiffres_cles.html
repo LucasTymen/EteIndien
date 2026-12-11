@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chiffres clés · EteIndien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#0d0f14;--bg2:#13161e;--bg3:#1a1e28;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --text:#e8e6de;--text2:#9c9a92;--text3:#6b6965;
-  --teal:#1D9E75;--teal2:#5DCAA5;--blue:#378ADD;--blue2:#85B7EB;
-  --amber:#EF9F27;--amber2:#FAC775;--purple:#7F77DD;--purple2:#AFA9EC;
-  --red:#E24B4A;--green:#639922;--green2:#97C459;
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
 }
-body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
+body{background:var(--bg);color:var(--text);font-family:'Rubik','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
 .oppy-lvh-nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;margin:-2rem -2rem 1.25rem -2rem;padding:.55rem 1rem;border-bottom:1px solid var(--border2);background:rgba(13,15,20,.94);backdrop-filter:blur(10px);}
 .oppy-lvh-nav a{color:var(--text2);text-decoration:none;font-size:12px;padding:.28rem .55rem;border-radius:8px;border:1px solid transparent;}
 .oppy-lvh-nav a:hover{color:var(--text);border-color:var(--border2);background:rgba(255,255,255,.04);}
@@ -72,39 +73,143 @@ h2{font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px;}
 .kcard.green .bar-fill{background:var(--green);}
 .kcard.red .bar-fill{background:var(--red);}
 svg.icon{width:18px;height:18px;}
+body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
 </style>
 </head>
 <body>
 <nav class="oppy-lvh-nav" aria-label="Navigation kit">
   <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
   <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
   <a href="simulateur.html">Simulateur</a>
   <a href="devis.html">Devis</a>
   <a href="plan-action.html">Plan 90 j</a>
   <a href="dossier-documentaire.html">Sources</a>
+  <a href="kit-infographies.html">Kit infographies</a>
 </nav>
 <div class="wrap">
   <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Chiffres clés · Été Indien</div>
-    <h2>Chiffres déclarés par l'entreprise</h2>
-    <p class="sub">Données publiées sur le site officiel (consulté le 10/12/2026). Il s'agit de cumuls déclarés, <strong>pas de valeurs annuelles</strong> — ne pas assimiler cumul et annuel.</p>
+    <div class="badge"><span class="badge-dot"></span>Données étude · 2025</div>
+    <h2>Chiffres clés — ETEINDIEN</h2>
+    <p class="sub">Données déclarées sur ete-indien-editions.fr (consulté 10/12/2026) : cumuls, pas des valeurs annuelles. Sources : <a href="dossier-documentaire.html">dossier documentaire</a>.</p>
   </div>
+
   <div class="grid">
-    <div class="kcard teal"><div class="kcard-top"><div class="kcard-icon">👥</div><div class="kcard-trend">déclaré</div></div><div class="kcard-num"><span class="kcard-val">+30 000</span></div><div class="kcard-label">Personnes accompagnées</div><div class="kcard-desc">Cumul déclaré sur ete-indien-editions.fr</div></div>
-    <div class="kcard blue"><div class="kcard-top"><div class="kcard-icon">📋</div><div class="kcard-trend">déclaré</div></div><div class="kcard-num"><span class="kcard-val">+2 000</span></div><div class="kcard-label">Programmes réalisés</div><div class="kcard-desc">Cumul déclaré sur ete-indien-editions.fr</div></div>
-    <div class="kcard amber"><div class="kcard-top"><div class="kcard-icon">🧑‍🏫</div><div class="kcard-trend">à confirmer</div></div><div class="kcard-num"><span class="kcard-val">+800</span></div><div class="kcard-label">Enseignants partenaires</div><div class="kcard-desc">Page d'accueil ; la page Collectivités indique +400 — périmètre/millésime à confirmer</div></div>
-    <div class="kcard purple"><div class="kcard-top"><div class="kcard-icon">📅</div><div class="kcard-trend">déclaré</div></div><div class="kcard-num"><span class="kcard-val">2017</span></div><div class="kcard-label">Année de création</div><div class="kcard-desc">Fiche entreprise du site officiel (création ; agrément ESUS depuis 2019 selon l'étude, S4)</div></div>
+    <div class="kcard teal">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <span class="kcard-trend">Étude 2025</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">+30 000</span><span class="kcard-unit">pers.</span></div><div class="kcard-label">Personnes accompagnées</div><div class="kcard-desc">Cumul déclaré — site officiel consulté 10/12/2026 (pas une valeur annuelle)</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="72" style="width:0%"></div></div>
+    </div>
+
+    <div class="kcard blue">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#378ADD" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+        </div>
+        <span class="kcard-trend">Structure</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">+2 000</span><span class="kcard-unit">programmes</span></div><div class="kcard-label">Programmes réalisés</div><div class="kcard-desc">Cumul déclaré — idem</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="40" style="width:0%"></div></div>
+    </div>
+
+    <div class="kcard amber">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#EF9F27" stroke-width="1.8"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        </div>
+        <span class="kcard-trend">Barrière entrée</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">+800</span><span class="kcard-unit">enseignants</span></div><div class="kcard-label">Enseignants partenaires</div><div class="kcard-desc">Accueil ; page Collectivités : +400 (périmètre/millésime à confirmer)</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="90" style="width:0%"></div></div>
+    </div>
   </div>
-  <p class="sub">Sources : <a href="https://www.ete-indien-editions.fr/">ete-indien-editions.fr</a> · <a href="https://www.ete-indien-editions.fr/collectivite/">page Collectivités</a> · <a href="dossier-documentaire.html">dossier documentaire (S1–S34)</a>.</p>
+
+  <div class="grid-2">
+    <div class="kcard purple">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span class="kcard-trend">Objectif / an</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">2017</span></div><div class="kcard-label">Année de création</div><div class="kcard-desc">Agrément ESUS depuis 2019 (étude, S4)</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="55" style="width:0%"></div></div>
+    </div>
+
+    <div class="kcard green">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#639922" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <span class="kcard-trend">Pipeline</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">+20 %</span><span class="kcard-unit">capacités</span></div><div class="kcard-label">Capacités physiques</div><div class="kcard-desc">Résultat déclaré (site officiel, section résultats)</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="45" style="width:0%"></div></div>
+    </div>
+
+    <div class="kcard red">
+      <div class="kcard-top">
+        <div class="kcard-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#E24B4A" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <span class="kcard-trend">Référence</span>
+      </div>
+      <div class="kcard-num"><span class="kcard-val">9/10</span><span class="kcard-unit">satisfaction</span></div><div class="kcard-label">Satisfaction</div><div class="kcard-desc">Résultat déclaré (site officiel)</div>
+      <div class="bar-wrap"><div class="bar-fill" data-pct="97" style="width:0%"></div></div>
+    </div>
+  </div>
 </div>
+
+<script>
+function animateCount(el){
+  const target=parseFloat(el.dataset.target)||0;
+  const prefix=el.dataset.prefix||'';
+  const suffix=el.dataset.suffix||'';
+  const duration=1600;
+  const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-p,4);
+    const val=target<100?Math.round(ease*target*10)/10:Math.round(ease*target);
+    el.textContent=prefix+(target<100&&val%1!==0?val.toFixed(0):val)+suffix;
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=prefix+target+suffix;
+  }
+  requestAnimationFrame(step);
+}
+function animateBars(){
+  document.querySelectorAll('.bar-fill[data-pct]').forEach(b=>{
+    setTimeout(()=>{b.style.width=b.dataset.pct+'%';},200);
+  });
+}
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(animateCount);
+      animateBars();
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.wrap').forEach(w=>io.observe(w));
+</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

@@ -8,19 +8,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --lp-primary: #00c9d4;
-      --lp-secondary: #4dd0e1;
-      --lp-bg: #0d0d0d;
-      --lp-surface: #151515;
-      --lp-surface-2: #101a21;
-      --lp-text: #e6e6e6;
-      --lp-muted: #9ca3af;
-      --lp-border: rgba(0, 201, 212, 0.25);
-      --lp-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-      --lp-radius: 14px;
-      --lp-ease: cubic-bezier(0.4, 0, 0.2, 1);
-    }
+    :root{
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
+}
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     body {
@@ -237,37 +232,105 @@
       .card { grid-column: span 12; }
       .nav { align-items: flex-start; }
     }
-  </style>
+  body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
+</style>
 </head>
 <body>
-<nav class="oppy-lvh-nav" aria-label="Navigation kit">
-  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
-  <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
-  <a href="simulateur.html">Simulateur</a>
-  <a href="devis.html">Devis</a>
-  <a href="plan-action.html">Plan 90 j</a>
-  <a href="dossier-documentaire.html">Sources</a>
-</nav>
-<div class="wrap">
-  <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Positionnement · Été Indien</div>
-    <h2>Opérateur de programmes de prévention par l'activité physique adaptée</h2>
-    <p class="sub">Proposition à tester : <strong>proximité, accompagnement et mesure d'impact</strong>. Voir <a href="livre-blanc.html#ch10">chapitre 10 (SWOT &amp; positionnement)</a>.</p>
-  </div>
-  <h2>Personas institutionnels</h2>
-  <ul><li><strong>Collectivités</strong> (départements, villes hôtes d'événements)</li><li><strong>Bailleurs sociaux</strong></li><li><strong>Caisses de retraite / mutuelles</strong></li><li><strong>Résidences autonomie</strong></li></ul>
-  <h2>Parcours commercial</h2>
-  <p>Acquisition → qualification du financement → rendez-vous → opportunité → signature → renouvellement.</p>
-  <p class="sub">Sources : pages officielles <a href="https://www.ete-indien-editions.fr/collectivite/">collectivités</a>, <a href="https://www.ete-indien-editions.fr/caisse-retraite/">caisses</a>, <a href="https://www.ete-indien-editions.fr/bailleur-social/">bailleurs</a>, <a href="https://www.ete-indien-editions.fr/mutuelle-assurance/">mutuelles</a>.</p>
-</div>
+  <a href="#main-content" class="skip-link">Aller au contenu</a>
+  <nav class="nav" aria-label="Navigation EteIndien LPP">
+    <a class="nav-brand" href="../">← LPPP ETEINDIEN</a>
+    <div class="nav-links">
+      <a href="../">Accueil proposition</a>
+      <a href="../#infographies-audit">Section dashboard</a>
+      <a href="04_dashboard_strategique.html">Dashboard 04</a>
+      <a href="kit-infographies.html">Kit 8 composants</a>
+      <a href="dossier-documentaire.html">Rapport</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <section class="hero-copy">
+      <h1>Positionnement marketing — ETEINDIEN</h1>
+      <p>Été Indien est un <strong>opérateur de programmes de prévention par l’activité physique adaptée</strong> pour les 55+. Proposition à tester : <strong>proximité, accompagnement et mesure d’impact</strong>.</p>
+      <div class="chip-row">
+        <span class="chip">Enterprise first</span>
+        <span class="chip">Conformite &amp; RSE</span>
+        <span class="chip">Growth ops</span>
+        <span class="chip">SaaS scalable</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="04_dashboard_strategique.html">Ouvrir le dashboard</a>
+        <a class="btn" href="08_radar_positionnement.html">Voir le radar</a>
+      </div>
+    </section>
+    <aside class="hero-card" aria-label="Synthese visuelle de positionnement">
+      <p class="viz-title">Matrice de maturite percue</p>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-head"><span>Positionnement</span><strong>qualitatif</strong></div><div class="bar"><span style="width:100%"></span></div></div>
+        <div class="bar-item"><div class="bar-head"><span>Positionnement</span><strong>qualitatif</strong></div><div class="bar"><span style="width:100%"></span></div></div>
+        <div class="bar-item"><div class="bar-head"><span>Positionnement</span><strong>qualitatif</strong></div><div class="bar"><span style="width:100%"></span></div></div>
+        <div class="bar-item"><div class="bar-head"><span>Positionnement</span><strong>qualitatif</strong></div><div class="bar"><span style="width:100%"></span></div></div>
+      </div>
+    </aside>
+  </header>
+
+  <main class="wrap" id="main-content">
+    <section class="grid">
+      <article class="card">
+        <p class="kicker">Concurrence</p>
+        <h2>Categories concurrentielles</h2>
+        <p><strong>Concurrents directs / partiels / partenaires</strong> : Siel Bleu, HappyVisio, associations locales, Maisons Sport-Santé (matrice qualitative, chapitre 8).</p>
+        <p><strong>Marketing automation</strong> : positionnement sur les flux critiques et la gouvernance data plutot que le self-service pur.</p>
+        <p><strong>Specialistes/agences</strong> : industrialisation en <strong>SaaS</strong> pour sortir du modele one-shot.</p>
+      </article>
+
+      <article class="card">
+        <p class="kicker">Preuves</p>
+        <h2>Promesse &amp; credibilite</h2>
+        <ul>
+          <li>References grands comptes (banque, telecom, assurance).</li>
+          <li>Experience historique + capacites IA conversationnelle.</li>
+          <li>Ancrage local et réseau national déclarés.</li>
+        </ul>
+      </article>
+
+      <article class="card full">
+        <p class="kicker">Growth Engineer</p>
+        <h2>Angle growth et alignement Sales</h2>
+        <p>Le marketing alimente un <strong>pipeline mesurable</strong> : inbound (SEO semantique, contenus IA), outbound (LinkedIn, email), events. L'objectif est de livrer des <strong>SQL enrichis et scores</strong>, pas d'augmenter artificiellement les MQL.</p>
+        <div class="quote">Business partenaire des Sales : la metrique cible est l'agenda de demos qualifiees et la conversion en signatures.</div>
+      </article>
+
+      <article class="card full">
+        <p class="kicker">Funnel AAARR</p>
+        <h2>Lecture operationnelle du parcours</h2>
+        <div class="timeline">
+          <div class="timeline-item"><strong>Acquisition</strong><span>Flux constant de MQL multicanal cible.</span></div>
+          <div class="timeline-item"><strong>Activation</strong><span>Demo, audit tunnel relation client, sandbox.</span></div>
+          <div class="timeline-item"><strong>Retention</strong><span>Nurturing, adoption IA, alertes sous-utilisation.</span></div>
+          <div class="timeline-item"><strong>Revenue</strong><span>Upsell modules IA, contrats annuels, expansion.</span></div>
+          <div class="timeline-item"><strong>Referral</strong><span>Success stories, logos, temoignages et parrainage B2B.</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    LPPP — synthese positionnement ETEINDIEN. URL : <code>positionnement-marketing.html</code>
+  </footer>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

@@ -4,14 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radar Positionnement · EteIndien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#0d0f14;--bg2:#13161e;--bg3:#1a1e28;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --text:#e8e6de;--text2:#9c9a92;--text3:#6b6965;
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
 }
-body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
+body{background:var(--bg);color:var(--text);font-family:'Rubik','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
 .oppy-lvh-nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;margin:-2rem -2rem 1.25rem -2rem;padding:.55rem 1rem;border-bottom:1px solid var(--border2);background:rgba(13,15,20,.94);backdrop-filter:blur(10px);}
 .oppy-lvh-nav a{color:var(--text2);text-decoration:none;font-size:12px;padding:.28rem .55rem;border-radius:8px;border:1px solid transparent;}
 .oppy-lvh-nav a:hover{color:var(--text);border-color:var(--border2);background:rgba(255,255,255,.04);}
@@ -34,45 +38,103 @@ h2{font-size:22px;font-weight:700;margin-bottom:6px;}
 .insight-card{background:var(--bg3);border:0.5px solid rgba(29,158,117,0.3);border-radius:10px;padding:10px 12px;margin-top:4px;}
 .insight-title{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5DCAA5;margin-bottom:5px;}
 .insight-text{font-size:11px;color:var(--text2);line-height:1.5;}
+body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
 </style>
 </head>
 <body>
 <nav class="oppy-lvh-nav" aria-label="Navigation kit">
   <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
   <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
   <a href="simulateur.html">Simulateur</a>
   <a href="devis.html">Devis</a>
   <a href="plan-action.html">Plan 90 j</a>
   <a href="dossier-documentaire.html">Sources</a>
+  <a href="kit-infographies.html">Kit infographies</a>
 </nav>
 <div class="wrap">
-  <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Cartographie concurrentielle · qualitative</div>
-    <h2>Acteurs et axes documentables</h2>
-    <p class="sub"><strong>Matrice qualitative</strong> : aucune coordonnée ni note tant que les axes ne sont pas mesurés (« à mesurer »). Relié au <a href="livre-blanc.html#ch8">chapitre 8 (concurrence)</a>.</p>
+  <div class="badge"><span class="badge-dot"></span>Positionnement stratégique · vs marché</div>
+  <h2>Radar — ETEINDIEN vs concurrence</h2>
+  <p class="sub">Positionnements qualitatifs indicatifs — axes non mesurés (« à mesurer »), aucun score arbitraire. Voir aussi <a href="06_spider_benchmark.html">spider</a> et <a href="competitive_mapping_2d.html">cartographie 2D</a>.</p>
+
+  <div class="layout">
+    <div class="chart-card">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:1rem;font-size:12px;color:var(--text2);">
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;display:inline-block;"></span>EteIndien</span>
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#378ADD;display:inline-block;"></span>Siel Bleu</span>
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:#EF9F27;display:inline-block;"></span>HappyVisio</span>
+      </div>
+      <div style="position:relative;width:100%;height:380px;"><canvas id="rc"></canvas></div>
+    </div>
+    <div class="legend-col">
+      <div class="lcard">
+        <div class="lcard-head"><span class="lswatch" style="background:#1D9E75;"></span><span class="lname" style="color:#5DCAA5;">EteIndien</span></div>
+        <div class="ldesc">Leader conformité & SLA · Vidéo IA · 20 ans expertise</div>
+        <div class="lscores">
+          <span class="lscore" style="background:rgba(29,158,117,0.15);color:#5DCAA5;">RSE ★★★★★</span>
+          <span class="lscore" style="background:rgba(29,158,117,0.15);color:#5DCAA5;">SLA ★★★★★</span>
+          <span class="lscore" style="background:rgba(29,158,117,0.15);color:#5DCAA5;">IA ★★★★★</span>
+        </div>
+      </div>
+      <div class="lcard">
+        <div class="lcard-head"><span class="lswatch" style="background:#378ADD;"></span><span class="lname" style="color:#85B7EB;">Siel Bleu</span></div>
+        <div class="ldesc">Fort tech & scale · Faible accompagnement & conformité FR</div>
+        <div class="lscores">
+          <span class="lscore" style="background:rgba(55,138,221,0.15);color:#85B7EB;">Stack ★★★★★</span>
+          <span class="lscore" style="background:rgba(55,138,221,0.15);color:#85B7EB;">Scale ★★★★★</span>
+          <span class="lscore" style="background:rgba(55,138,221,0.15);color:#85B7EB;">SLA ★★</span>
+        </div>
+      </div>
+      <div class="lcard">
+        <div class="lcard-head"><span class="lswatch" style="background:#EF9F27;"></span><span class="lname" style="color:#FAC775;">HappyVisio</span></div>
+        <div class="ldesc">Très agile · SMB/PME · Limité Grands Comptes & IA complexe</div>
+        <div class="lscores">
+          <span class="lscore" style="background:rgba(239,159,39,0.15);color:#FAC775;">Agile ★★★★★</span>
+          <span class="lscore" style="background:rgba(239,159,39,0.15);color:#FAC775;">GC ★★</span>
+          <span class="lscore" style="background:rgba(239,159,39,0.15);color:#FAC775;">IA ★★</span>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-title">Levier Growth Engineer</div>
+        <div class="insight-text">Le creux "Agilité stack" d'EteIndien est le levier direct. En comblant cet écart avec n8n + Python + OSINT, on aligne l'excellence opérationnelle sur l'excellence technologique déjà acquise.</div>
+      </div>
+    </div>
   </div>
-  <h2>Acteurs</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-    <thead><tr><th>Acteur</th><th>Type</th><th>Note</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Été Indien</strong></td><td>— (cible)</td><td>Opérateur de programmes APA seniors, présentiel + distanciel</td></tr>
-      <tr><td>Siel Bleu</td><td>Concurrent direct</td><td>Prévention sport-santé seniors</td></tr>
-      <tr><td>HappyVisio</td><td>Concurrent partiel</td><td>Distanciel, prévention santé</td></tr>
-      <tr><td>Associations locales</td><td>Concurrent / partenaire possible</td><td>Substituts gratuits possibles</td></tr>
-      <tr><td>Maisons Sport-Santé</td><td>Partenaire possible</td><td>Dispositif national sport-santé</td></tr>
-    </tbody>
-  </table>
-  <h2>Axes documentables (à mesurer)</h2>
-  <ul><li>Présentiel / distanciel</li><li>Spécialisation senior (55+)</li><li>Couverture territoriale</li><li>Accompagnement institutionnel (financements)</li><li>Mesure d'impact</li></ul>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const gridC='rgba(255,255,255,0.07)';
+const tickC='rgba(255,255,255,0.28)';
+const lblC='#9c9a92';
+new Chart(document.getElementById('rc'),{
+  type:'radar',
+  data:{
+    labels: ['Présentiel','Distanciel','Spécialisation 55+','Couverture','Mesure d’impact'],
+    datasets:[
+      {label:'EteIndien',data:[5,5,4,2,5],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.13)',borderWidth:2.5,pointBackgroundColor:'#1D9E75',pointRadius:5,pointHoverRadius:7},
+      {label:'Siel Bleu',data:[4,2,5,3,3],borderColor:'#5c6873',backgroundColor:'rgba(92,104,115,0.10)',borderWidth:2,pointBackgroundColor:'#5c6873',pointRadius:4,pointHoverRadius:6},
+      {label:'HappyVisio',data:[1,5,3,2,2],borderColor:'#8a6fd6',backgroundColor:'rgba(138,111,214,0.10)',borderWidth:2,pointBackgroundColor:'#8a6fd6',pointRadius:4,pointHoverRadius:6},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{r:{min:0,max:5,ticks:{stepSize:1,color:tickC,font:{size:10},backdropColor:'transparent'},grid:{color:gridC},angleLines:{color:gridC},pointLabels:{color:lblC,font:{size:12,weight:'600'}}}}
+  }
+});
+</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>

@@ -4,13 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Porter &amp; PESTEL — ETEINDIEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#0d0f14;--bg2:#13161e;--border:rgba(255,255,255,0.1);--text:#e8e6de;--muted:#9c9a92;
-  --teal:#1D9E75;--blue:#378ADD;--amber:#EF9F27;--purple:#7F77DD;--red:#E24B4A;
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
 }
-body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;padding:1.25rem;min-height:100vh;line-height:1.45;font-size:13px;}
+body{background:var(--bg);color:var(--text);font-family:'Rubik','Segoe UI',system-ui,sans-serif;padding:1.25rem;min-height:100vh;line-height:1.45;font-size:13px;}
 .wrap{max-width:920px;margin:0 auto;}
 h1{font-size:18px;font-weight:700;margin-bottom:4px;}
 .sub{color:var(--muted);font-size:12px;margin-bottom:1.25rem;}
@@ -29,44 +34,53 @@ h2{font-size:14px;font-weight:700;margin-bottom:10px;color:#cfe8ff;}
 .pest b{font-size:11px;color:var(--teal);letter-spacing:.04em;}
 .pest p{font-size:11.5px;color:var(--muted);}
 footer{margin-top:1rem;font-size:11px;color:var(--muted);}
+body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
 </style>
 </head>
 <body>
-<nav class="oppy-lvh-nav" aria-label="Navigation kit">
-  <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
-  <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
-  <a href="simulateur.html">Simulateur</a>
-  <a href="devis.html">Devis</a>
-  <a href="plan-action.html">Plan 90 j</a>
-  <a href="dossier-documentaire.html">Sources</a>
-</nav>
 <div class="wrap">
-  <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Cadres stratégiques · Été Indien</div>
-    <h2>Porter &amp; PESTEL — lecture qualitative</h2>
-    <p class="sub">Relatif aux chapitres <a href="livre-blanc.html#ch3">3 (PESTEL)</a> et <a href="livre-blanc.html#ch9">9 (Porter)</a> du livre blanc. Aucun score arbitraire.</p>
+  <h1>Porter &amp; PESTEL — lecture synthétique</h1>
+  <p class="sub">Lecture qualitative — reliée aux chapitres <a href="livre-blanc.html#ch3">3</a> et <a href="livre-blanc.html#ch9">9</a>. Aucun score arbitraire.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="kicker">Porter — 5 forces</div>
+      <h2>Pression concurrentielle &amp; marges</h2>
+      <div class="porter">
+        <div class="p-row"><strong>Rivalité</strong><span>Rivalité locale entre opérateurs de programmes seniors et acteurs associatifs (ch.8).</span></div>
+        <div class="p-row"><strong>Nouveaux entrants</strong><span>Barrières : agrément ESUS, références, preuve d impact ; entrée facilitée sur le créneau sport-santé senior.</span></div>
+        <div class="p-row"><strong>Fournisseurs</strong><span>Dépendance opérateurs / routes ; négociation volume et qualité de délivrabilité.</span></div>
+        <div class="p-row"><strong>Clients</strong><span>Grands comptes exigeants (AO, RSE) — pouvoir de négociation élevé sur prix &amp; SLA.</span></div>
+        <div class="p-row"><strong>Substituts</strong><span>Offres gratuites ou associatives ; activités non encadrées.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kicker">PESTEL — macro</div>
+      <h2>Facteurs externes clés</h2>
+      <div class="pestel">
+        <div class="pest"><b>P</b><p>Politiques de prévention : CFPPA, conférences territoriales de l autonomie, stratégie sport-santé (ch.3).</p></div>
+        <div class="pest"><b>E (éco)</b><p>Budgets des collectivités et caisses ; appels à projets et commande publique — règles à valider (ch.6).</p></div>
+        <div class="pest"><b>S</b><p>Vieillissement, isolement, sédentarité (Insee, ch.5).</p></div>
+        <div class="pest"><b>T</b><p>Outils numériques et accessibilité ; hypothèse à valider : déplacements et chaleur pour le présentiel.</p></div>
+        <div class="pest"><b>E (env)</b><p>—</p></div>
+        <div class="pest"><b>L</b><p>Protection des données (RGPD, ch.16) et règles de la commande publique.</p></div>
+      </div>
+    </div>
   </div>
-  <h2>Cinq forces de Porter</h2>
-  <div class="p-row"><strong>Rivalité</strong><span>Rivalité locale entre opérateurs de programmes seniors et acteurs associatifs.</span></div>
-  <div class="p-row"><strong>Pouvoir des financeurs / acheteurs</strong><span>Budgets publics contraints : départements, caisses de retraite, collectivités (cf. ch.6).</span></div>
-  <div class="p-row"><strong>Disponibilité des enseignants</strong><span>Collectif d'enseignants APA partenaires à mobiliser selon les territoires (ch.4–5).</span></div>
-  <div class="p-row"><strong>Nouveaux entrants</strong><span>Facilité d'entrée sur le créneau sport-santé senior ; barrières = agrément, références, preuve d'impact.</span></div>
-  <div class="p-row"><strong>Substituts</strong><span>Offres gratuites ou associatives ; activités non encadrées.</span></div>
-  <h2>Facteurs externes (PESTEL)</h2>
-  <div class="pest"><b>P</b><p>Politiques de prévention (CFPPA, conférences territoriales de l'autonomie, stratégie sport-santé).</p></div>
-  <div class="pest"><b>E</b><p>Budgets des collectivités et caisses ; appels à projets et commande publique (règles à valider, ch.6).</p></div>
-  <div class="pest"><b>S</b><p>Vieillissement démographique ; isolement ; sédentarité (Insee, ch.5).</p></div>
-  <div class="pest"><b>T</b><p>Outils numériques et accessibilité ; hypothèse : déplacements et chaleur estivale pour les séances en présentiel (à valider).</p></div>
-  <div class="pest"><b>E</b><p>Protection des données (RGPD, ch.16) et règles de la commande publique.</p></div>
-  <div class="pest"><b>L</b><p>—</p></div>
+  <footer>LPPP — document de travail. Fichier : <code>09_porter_pestel_cadres.html</code></footer>
 </div>
 <script src="assets/js/devis-sync.js"></script>
 </body>

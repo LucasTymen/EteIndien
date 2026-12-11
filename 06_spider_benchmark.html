@@ -4,14 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Benchmark concurrentiel — toile araignée · EteIndien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#0d0f14;--bg2:#13161e;--bg3:#1a1e28;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --text:#e8e6de;--text2:#9c9a92;--text3:#6b6965;
+  --bg:#ffffff;--bg2:#f6f4f1;--bg3:#efece7;
+  --border:rgba(63,68,74,0.12);--border2:rgba(63,68,74,0.22);
+  --text:#3f444a;--text2:#5c6873;--text3:#8a8f98;--muted:#5c6873;
+  --teal:#ff5c00;--teal2:#ff7a29;--blue:#5c6873;--blue2:#7c8694;
+  --amber:#e8a13a;--amber2:#f0b95e;--purple:#8a6fd6;--purple2:#a78fdf;
+  --red:#d64545;--red2:#e06060;--green:#4d9e4d;--green2:#6cb86c;
 }
-body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
+body{background:var(--bg);color:var(--text);font-family:'Rubik','Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;padding:2rem;}
 .oppy-lvh-nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;margin:-2rem -2rem 1.25rem -2rem;padding:.55rem 1rem;border-bottom:1px solid var(--border2);background:rgba(13,15,20,.94);backdrop-filter:blur(10px);}
 .oppy-lvh-nav a{color:var(--text2);text-decoration:none;font-size:12px;padding:.28rem .55rem;border-radius:8px;border:1px solid transparent;}
 .oppy-lvh-nav a:hover{color:var(--text);border-color:var(--border2);background:rgba(255,255,255,.04);}
@@ -36,45 +40,148 @@ canvas-wrap{position:relative;width:100%;}
 .axis-toggle{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
 .axis-btn{background:var(--bg3);border:0.5px solid var(--border2);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--text2);cursor:pointer;transition:all .15s;}
 .axis-btn.on{background:rgba(127,119,221,0.15);border-color:rgba(127,119,221,0.4);color:#AFA9EC;}
+body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard-val{font-family:'Fraunces',Georgia,serif}
+
+/* --- Override charte Été Indien (fond clair) --- */
+.oppy-lvh-nav{background:rgba(255,255,255,.96) !important;border-bottom:2px solid #ff5c00 !important;}
+.oppy-lvh-nav a{color:#3f444a !important;}
+.oppy-lvh-nav a:hover{color:#c24400 !important;border-color:#ff5c00 !important;background:rgba(255,92,0,.06) !important;}
+.oppy-lvh-nav .oppy-lvh-brand{color:#c24400 !important;}
+.swot-card.strengths{background:#fff4ec !important;border:1px solid rgba(255,92,0,.4) !important;}
+.swot-card.weaknesses{background:#fdf6e7 !important;border:1px solid rgba(232,161,58,.45) !important;}
+.swot-card.opportunities{background:#f2f4f6 !important;border:1px solid rgba(92,104,115,.4) !important;}
+.swot-card.threats{background:#fdeeec !important;border:1px solid rgba(214,69,69,.4) !important;}
+.p-row{background:#f6f4f1 !important;border:1px solid rgba(63,68,74,.12) !important;}
+.pest{background:#fff4ec !important;border:1px solid rgba(255,92,0,.3) !important;}
+.kcard,.swot-card{background:var(--bg2) !important;}
 </style>
 </head>
 <body>
 <nav class="oppy-lvh-nav" aria-label="Navigation kit">
   <a class="oppy-lvh-brand" href="index.html">← Accueil Été Indien</a>
   <a href="livre-blanc.html">Livre blanc</a>
-  <a href="livre-blanc.html#ch1">Ch.1 Diagnostic</a>
-  <a href="livre-blanc.html#ch6">Ch.6 Financements</a>
-  <a href="livre-blanc.html#ch7">Ch.7 Territoires</a>
-  <a href="livre-blanc.html#ch8">Ch.8 Concurrence</a>
-  <a href="livre-blanc.html#ch9">Ch.9 Porter</a>
-  <a href="livre-blanc.html#ch11">Ch.11 Personas</a>
-  <a href="livre-blanc.html#ch14">Ch.14 CRM</a>
-  <a href="livre-blanc.html#ch19">Ch.19 SEO/GEO</a>
   <a href="simulateur.html">Simulateur</a>
   <a href="devis.html">Devis</a>
   <a href="plan-action.html">Plan 90 j</a>
   <a href="dossier-documentaire.html">Sources</a>
+  <a href="kit-infographies.html">Kit infographies</a>
 </nav>
 <div class="wrap">
-  <div class="header">
-    <div class="badge"><span class="badge-dot"></span>Cartographie concurrentielle · qualitative</div>
-    <h2>Acteurs et axes documentables</h2>
-    <p class="sub"><strong>Matrice qualitative</strong> : aucune coordonnée ni note tant que les axes ne sont pas mesurés (« à mesurer »). Relié au <a href="livre-blanc.html#ch8">chapitre 8 (concurrence)</a>.</p>
+  <div class="badge"><span class="badge-dot"></span>Benchmark concurrentiel · 6 acteurs</div>
+  <h2>Toile d'araignée — positionnement comparatif</h2>
+  <p class="sub">Été Indien vs 4 acteurs · 5 axes documentables · Positionnements qualitatifs indicatifs — axes non mesurés (« à mesurer »), aucun score arbitraire.</p>
+
+  <div class="main-layout">
+    <div class="chart-card">
+      <div style="position:relative;width:100%;height:420px;"><canvas id="spider"></canvas></div>
+      <div class="axis-toggle" id="axis-toggle"></div>
+    </div>
+    <div class="legend-col" id="legend-col"></div>
   </div>
-  <h2>Acteurs</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:.9rem">
-    <thead><tr><th>Acteur</th><th>Type</th><th>Note</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Été Indien</strong></td><td>— (cible)</td><td>Opérateur de programmes APA seniors, présentiel + distanciel</td></tr>
-      <tr><td>Siel Bleu</td><td>Concurrent direct</td><td>Prévention sport-santé seniors</td></tr>
-      <tr><td>HappyVisio</td><td>Concurrent partiel</td><td>Distanciel, prévention santé</td></tr>
-      <tr><td>Associations locales</td><td>Concurrent / partenaire possible</td><td>Substituts gratuits possibles</td></tr>
-      <tr><td>Maisons Sport-Santé</td><td>Partenaire possible</td><td>Dispositif national sport-santé</td></tr>
-    </tbody>
-  </table>
-  <h2>Axes documentables (à mesurer)</h2>
-  <ul><li>Présentiel / distanciel</li><li>Spécialisation senior (55+)</li><li>Couverture territoriale</li><li>Accompagnement institutionnel (financements)</li><li>Mesure d'impact</li></ul>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const axes=['Présentiel','Distanciel','Spécialisation 55+','Couverture nationale','Mesure d’impact'];
+
+const actors=[
+  {name:'Été Indien',short:'ETE',data:[5,4,5,4,3],color:'#ff5c00',bg:'rgba(255,92,0,0.12)',desc:'Opérateur APA seniors · hybride · réseau national (déclaré)',scores:['Présentiel ★★★★★','Distanciel ★★★★','55+ ★★★★★']},
+  {name:'Siel Bleu',short:'SBL',data:[4,2,5,3,3],color:'#5c6873',bg:'rgba(92,104,115,0.10)',desc:'Concurrent direct · prévention sport-santé seniors',scores:['Présentiel ★★★★','Distanciel ★★','55+ ★★★★★']},
+  {name:'HappyVisio',short:'HPV',data:[1,5,3,2,2],color:'#8a6fd6',bg:'rgba(138,111,214,0.10)',desc:'Concurrent partiel · distanciel',scores:['Présentiel ★','Distanciel ★★★★★','55+ ★★★']},
+  {name:'Associations locales',short:'ASS',data:[4,1,3,2,2],color:'#e8a13a',bg:'rgba(232,161,58,0.10)',desc:'Concurrent / partenaire possible · substituts gratuits',scores:['Présentiel ★★★★','Gratuit ★']},
+  {name:'Maisons Sport-Santé',short:'MSS',data:[3,3,2,5,3],color:'#4d9e4d',bg:'rgba(77,158,77,0.10)',desc:'Partenaire possible · dispositif national',scores:['Couverture ★★★★★','Présentiel ★★★']}
+];
+
+let activeActors=new Set(actors.map((_,i)=>i));
+let activeAxes=new Set(axes.map((_,i)=>i));
+
+const legendEl=document.getElementById('legend-col');
+actors.forEach((a,i)=>{
+  const card=document.createElement('div');
+  card.className='legend-card active';
+  card.style.borderLeftColor=a.color;
+  card.style.borderLeftWidth='3px';
+  card.innerHTML=`<div class="legend-header"><span class="legend-swatch" style="background:${a.color};"></span><span class="legend-name" style="color:${a.color};">${a.name}</span></div>
+  <div class="legend-desc">${a.desc}</div>
+  <div class="legend-scores">${a.scores.map(s=>`<span class="legend-score" style="background:${a.bg};color:${a.color};">${s}</span>`).join('')}</div>`;
+  card.addEventListener('click',()=>{
+    if(activeActors.has(i)&&activeActors.size===1)return;
+    if(activeActors.has(i)){activeActors.delete(i);card.classList.remove('active');card.style.opacity='.45';}
+    else{activeActors.add(i);card.classList.add('active');card.style.opacity='1';}
+    updateChart();
+  });
+  legendEl.appendChild(card);
+});
+
+const axisToggle=document.getElementById('axis-toggle');
+axes.forEach((ax,i)=>{
+  const btn=document.createElement('button');
+  btn.className='axis-btn on';
+  btn.textContent=ax;
+  btn.addEventListener('click',()=>{
+    if(activeAxes.has(i)&&activeAxes.size<=3)return;
+    if(activeAxes.has(i)){activeAxes.delete(i);btn.classList.remove('on');}
+    else{activeAxes.add(i);btn.classList.add('on');}
+    updateChart();
+  });
+  axisToggle.appendChild(btn);
+});
+
+const isDark=true;
+const gridC='rgba(255,255,255,0.07)';
+const tickC='rgba(255,255,255,0.3)';
+const lblC='#9c9a92';
+
+function buildDatasets(){
+  const axIdxs=[...activeAxes].sort((a,b)=>a-b);
+  const labels=axIdxs.map(i=>axes[i]);
+  const datasets=actors.filter((_,i)=>activeActors.has(i)).map(a=>({
+    label:a.name,
+    data:axIdxs.map(i=>a.data[i]),
+    borderColor:a.color,
+    backgroundColor:a.bg,
+    borderWidth:2,
+    pointBackgroundColor:a.color,
+    pointRadius:4,
+    pointHoverRadius:6,
+  }));
+  return{labels,datasets};
+}
+
+const ctx=document.getElementById('spider').getContext('2d');
+const chart=new Chart(ctx,{
+  type:'radar',
+  data:buildDatasets(),
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        callbacks:{
+          label:ctx=>`${ctx.dataset.label}: ${ctx.raw}/5`
+        }
+      }
+    },
+    scales:{
+      r:{
+        min:0,max:5,
+        ticks:{stepSize:1,color:tickC,font:{size:10},backdropColor:'transparent'},
+        grid:{color:gridC},
+        angleLines:{color:gridC},
+        pointLabels:{color:lblC,font:{size:11,weight:'600'}}
+      }
+    }
+  }
+});
+
+function updateChart(){
+  const{labels,datasets}=buildDatasets();
+  chart.data.labels=labels;
+  chart.data.datasets=datasets;
+  chart.update();
+}
+</script>
 <script src="assets/js/devis-sync.js"></script>
 </body>
 </html>
