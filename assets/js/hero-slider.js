@@ -28,7 +28,7 @@
   function init() {
     var band = document.querySelector('.hero-band');
     var container = band && band.querySelector('.hero-slider');
-    if (!container || typeof Flickity === 'undefined') return;
+    if (!container) return;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     SLIDES.forEach(function (slide) {
@@ -39,6 +39,25 @@
       cell.setAttribute('aria-label', slide.label);
       container.appendChild(cell);
     });
+
+    // Hauteur explicite même sans Flickity (sinon slides en height:100% = 0 → hero noir)
+    function sizeSlider() {
+      var h = band.clientHeight;
+      if (!h) return;
+      container.style.height = h + 'px';
+      var vp = container.querySelector('.flickity-viewport');
+      if (vp) vp.style.height = h + 'px';
+      var cells = container.querySelectorAll('.hero-slide');
+      for (var i = 0; i < cells.length; i++) cells[i].style.height = h + 'px';
+    }
+    sizeSlider();
+    window.addEventListener('resize', sizeSlider);
+
+    // Repli si le CDN Flickity est indisponible : première slide visible, statique
+    if (typeof Flickity === 'undefined') {
+      container.firstElementChild.classList.add('is-selected');
+      return;
+    }
 
     var flkty = new Flickity(container, {
       cellAlign: 'left',
@@ -51,19 +70,8 @@
       draggable: !reduced
     });
 
-    // Hauteur explicite du slider = hauteur du hero (sinon le hero reste noir :
-    // les cellules en height:100% se résolvent à 0 sans hauteur de référence)
-    function sizeSlider() {
-      var h = band.clientHeight;
-      if (!h) return;
-      container.style.height = h + 'px';
-      var vp = container.querySelector('.flickity-viewport');
-      if (vp) vp.style.height = h + 'px';
-      var cells = container.querySelectorAll('.hero-slide');
-      for (var i = 0; i < cells.length; i++) cells[i].style.height = h + 'px';
-    }
+    // Resize : recalcule la hauteur explicite après le resize de Flickity
     flkty.on('ready', sizeSlider);
-    sizeSlider();
     window.addEventListener('resize', function () { flkty.resize(); sizeSlider(); });
 
     // Spot lumineux de 5 cm (Ø 189 px) suivant la souris sur le logo
