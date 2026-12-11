@@ -264,12 +264,9 @@ body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard
 <script>
 /* Funnel */
 const stages=
-  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->[
-  {name:'Organismes contactés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''},
-  {name:'Contacts vérifiés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''},
-  {name:'RDV qualifiés',val:0,unit:'à mesurer',color:'#ff5c00',text:'#fff',rate:''},
-  {name:'Opportunités',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''},
-  {name:'Signatures',val:0,unit:'à mesurer',color:'#ff5c00',text:'#fff',rate:''},
+  // >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<<
+[
+  {name:'Organismes contactés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''}, {name:'Contacts vérifiés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''}, {name:'RDV qualifiés',val:0,unit:'à mesurer',color:'#ff5c00',text:'#fff',rate:''}, {name:'Opportunités',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''}, {name:'Signatures',val:0,unit:'à mesurer',color:'#ff5c00',text:'#fff',rate:''},
 ];
 const funnelEl=document.getElementById('funnel');
 stages.forEach((s,i)=>{
@@ -289,13 +286,9 @@ stages.forEach((s,i)=>{
 
 /* Waterfall bars */
 const wfData=
-  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->[
-  {label:'J+30
-Cadrage',val:30,color:'#5c6873'},
-  {label:'J+60
-Pilote',val:60,color:'#e8a13a'},
-  {label:'J+90
-Mesure',val:90,color:'#ff5c00'}
+  // >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<<
+[
+  {label:'J+30 Cadrage',val:30,color:'#5c6873'}, {label:'J+60 Pilote',val:60,color:'#e8a13a'}, {label:'J+90 Mesure',val:90,color:'#ff5c00'}
 ];
 const wfEl=document.getElementById('wfall');
 wfData.forEach(w=>{
@@ -309,10 +302,7 @@ wfData.forEach(w=>{
 
 /* Rings SVG */
 const ringsData=[
-  {label:'Leads\ncaptés',pct:75,color:'#378ADD',bg:'rgba(55,138,221,0.12)'},
-  {label:'Scoring\nauto',pct:60,color:'#EF9F27',bg:'rgba(239,159,39,0.12)'},
-  {label:'SLA\npipeline',pct:85,color:'#1D9E75',bg:'rgba(29,158,117,0.12)'},
-  {label:'Joigna-\nbilité',pct:97,color:'#7F77DD',bg:'rgba(127,119,221,0.12)'},
+  {label:'Leads\ncaptés',pct:75,color:'#378ADD',bg:'rgba(55,138,221,0.12)'}, {label:'Scoring\nauto',pct:60,color:'#EF9F27',bg:'rgba(239,159,39,0.12)'}, {label:'SLA\npipeline',pct:85,color:'#1D9E75',bg:'rgba(29,158,117,0.12)'}, {label:'Joigna-\nbilité',pct:97,color:'#7F77DD',bg:'rgba(127,119,221,0.12)'},
 ];
 const ringsEl=document.getElementById('rings');
 ringsData.forEach(r=>{
@@ -335,19 +325,16 @@ ringsData.forEach(r=>{
 
 /* Animate on view */
 function animateAll(){
-  document.querySelectorAll('.bullet-fill[data-w]').forEach(b=>{
-    setTimeout(()=>{b.style.width=b.dataset.w+'%';},200);
+  document.querySelectorAll('.bullet-fill[data-w]').forEach(b=>{ setTimeout(()=>{b.style.width=b.dataset.w+'%';},200);
   });
-  document.querySelectorAll('.wfall-bar[data-h]').forEach(b=>{
-    setTimeout(()=>{b.style.height=(parseFloat(b.dataset.h)*1.3)+'px';},200);
+  document.querySelectorAll('.wfall-bar[data-h]').forEach(b=>{ setTimeout(()=>{b.style.height=(parseFloat(b.dataset.h)*1.3)+'px';},200);
   });
   document.querySelectorAll('.ring-arc[data-pct]').forEach(arc=>{
     const circ=parseFloat(arc.dataset.circ);
     const pct=parseFloat(arc.dataset.pct)/100;
     setTimeout(()=>{arc.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)';arc.setAttribute('stroke-dashoffset',circ*(1-pct));},300);
   });
-  const jb=document.getElementById('join-bar');
-  if(jb) setTimeout(()=>{jb.style.width='97%';},400);
+  const jb=document.getElementById('join-bar'); if(jb) setTimeout(()=>{jb.style.width='97%';},400);
 }
 const io=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){animateAll();io.unobserve(e.target);}});
@@ -355,5 +342,6 @@ const io=new IntersectionObserver(entries=>{
 io.observe(document.querySelector('.page'));
 </script>
 <script src="assets/js/devis-sync.js"></script>
+<script src="assets/js/infog-fullscreen.js"></script>
 </body>
 </html>

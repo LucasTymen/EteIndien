@@ -236,6 +236,17 @@ figure.infog-embed > figcaption { padding: 14px 18px; }
 .tag-qual { color: var(--ei-slate); border-color: rgba(92, 104, 115, 0.4); background: rgba(92, 104, 115, 0.10); }
 .infog-frame { position: relative; height: clamp(320px, 55vh, 560px); background: var(--ei-bg-soft); }
 .infog-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.oppy-embed, .info-card .embed { position: relative; }
+/* Bouton « Plein écran » injecté par assets/js/infog-fullscreen.js sur chaque infographie embarquée */
+.infog-fullscreen-btn {
+  position: absolute; top: 10px; right: 10px; z-index: 5;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(16, 21, 31, 0.78); color: #fff; font-size: 0.8rem; font-weight: 600;
+  text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px); cursor: pointer;
+}
+.infog-fullscreen-btn:hover { background: var(--ei-orange); border-color: var(--ei-orange); color: #fff; }
 .infog-legend { font-size: 0.9rem; margin: 8px 0 4px; }
 .infog-sources { font-size: 0.8rem; color: var(--ei-muted); margin: 4px 0; }
 .infog-comment { font-size: 0.9rem; border-left: 3px solid var(--ei-orange); padding-left: 10px; margin: 8px 0 2px; }
