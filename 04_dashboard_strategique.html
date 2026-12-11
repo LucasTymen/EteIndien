@@ -263,7 +263,8 @@ body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 /* Funnel */
-const stages=[
+const stages=
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->[
   {name:'Organismes contactés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''},
   {name:'Contacts vérifiés',val:0,unit:'à mesurer',color:'#5c6873',text:'#f6f4f1',rate:''},
   {name:'RDV qualifiés',val:0,unit:'à mesurer',color:'#ff5c00',text:'#fff',rate:''},
@@ -287,7 +288,8 @@ stages.forEach((s,i)=>{
 });
 
 /* Waterfall bars */
-const wfData=[
+const wfData=
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->[
   {label:'J+30
 Cadrage',val:30,color:'#5c6873'},
   {label:'J+60

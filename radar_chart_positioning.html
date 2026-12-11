@@ -83,8 +83,10 @@ const labelColor = isDark ? '#c2c0b6' : '#3d3d3a';
 new Chart(document.getElementById('radarChart'), {
   type: 'radar',
   data: {
-    labels: ['Présentiel','Distanciel','Spécialisation 55+','Couverture','Mesure d’impact'],
+    labels:
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< --> ['Présentiel','Distanciel','Spécialisation 55+','Couverture','Mesure d’impact'],
     datasets: [
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->
       {
         label: 'EteIndien',
         data: [5,5,4,2,5],

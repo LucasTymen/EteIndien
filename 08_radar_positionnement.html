@@ -121,8 +121,10 @@ const lblC='#9c9a92';
 new Chart(document.getElementById('rc'),{
   type:'radar',
   data:{
-    labels: ['Présentiel','Distanciel','Spécialisation 55+','Couverture','Mesure d’impact'],
+    labels:
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< --> ['Présentiel','Distanciel','Spécialisation 55+','Couverture','Mesure d’impact'],
     datasets:[
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->
       {label:'EteIndien',data:[5,5,4,2,5],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.13)',borderWidth:2.5,pointBackgroundColor:'#1D9E75',pointRadius:5,pointHoverRadius:7},
       {label:'Siel Bleu',data:[4,2,5,3,3],borderColor:'#5c6873',backgroundColor:'rgba(92,104,115,0.10)',borderWidth:2,pointBackgroundColor:'#5c6873',pointRadius:4,pointHoverRadius:6},
       {label:'HappyVisio',data:[1,5,3,2,2],borderColor:'#8a6fd6',backgroundColor:'rgba(138,111,214,0.10)',borderWidth:2,pointBackgroundColor:'#8a6fd6',pointRadius:4,pointHoverRadius:6},

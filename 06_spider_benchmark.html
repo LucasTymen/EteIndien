@@ -82,9 +82,11 @@ body{font-family:'Rubik',system-ui,sans-serif !important}h1,h2,.header h2,.kcard
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const axes=['Présentiel','Distanciel','Spécialisation 55+','Couverture nationale','Mesure d’impact'];
+const axes=
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->['Présentiel','Distanciel','Spécialisation 55+','Couverture nationale','Mesure d’impact'];
 
-const actors=[
+const actors=
+  <!-- >>> BLOC DONNÉES — éditer ici, indépendant de la présentation <<< -->[
   {name:'Été Indien',short:'ETE',data:[5,4,5,4,3],color:'#ff5c00',bg:'rgba(255,92,0,0.12)',desc:'Opérateur APA seniors · hybride · réseau national (déclaré)',scores:['Présentiel ★★★★★','Distanciel ★★★★','55+ ★★★★★']},
   {name:'Siel Bleu',short:'SBL',data:[4,2,5,3,3],color:'#5c6873',bg:'rgba(92,104,115,0.10)',desc:'Concurrent direct · prévention sport-santé seniors',scores:['Présentiel ★★★★','Distanciel ★★','55+ ★★★★★']},
   {name:'HappyVisio',short:'HPV',data:[1,5,3,2,2],color:'#8a6fd6',bg:'rgba(138,111,214,0.10)',desc:'Concurrent partiel · distanciel',scores:['Présentiel ★','Distanciel ★★★★★','55+ ★★★']},

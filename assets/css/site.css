@@ -215,3 +215,27 @@ output, .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--ei-orange);
 .fiche-head .fiche-icon { width: 38px; height: 38px; border-radius: 10px; }
 .fiche-head .fiche-icon svg { width: 20px; height: 20px; }
 .fiche-head h3 { margin: 0; }
+
+/* ============================================================
+   Figure infographie embarquée (référentiel graphique = modèles
+   Oppy adaptés charte EI). Données éditables dans chaque page
+   infographie (bloc « BLOC DONNÉES »), indépendamment du rendu.
+   ============================================================ */
+figure.infog-embed {
+  margin: 22px 0; background: #fff; border: 1px solid var(--ei-border);
+  border-radius: var(--ei-radius); overflow: hidden;
+}
+figure.infog-embed > figcaption { padding: 14px 18px; }
+.infog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.infog-head h4 { margin: 0; font-family: var(--ei-font-heading); font-size: 1.1rem; color: var(--ei-ink); }
+.infog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 20px; padding: 3px 10px; border: 1px solid; }
+.tag-fait { color: #2f7d32; border-color: rgba(47, 125, 50, 0.4); background: rgba(77, 158, 77, 0.12); }
+.tag-hyp { color: #a06a1c; border-color: rgba(232, 161, 58, 0.5); background: rgba(232, 161, 58, 0.14); }
+.tag-qual { color: var(--ei-slate); border-color: rgba(92, 104, 115, 0.4); background: rgba(92, 104, 115, 0.10); }
+.infog-frame { position: relative; height: clamp(320px, 55vh, 560px); background: var(--ei-bg-soft); }
+.infog-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.infog-legend { font-size: 0.9rem; margin: 8px 0 4px; }
+.infog-sources { font-size: 0.8rem; color: var(--ei-muted); margin: 4px 0; }
+.infog-comment { font-size: 0.9rem; border-left: 3px solid var(--ei-orange); padding-left: 10px; margin: 8px 0 2px; }
+.infog-full { font-size: 0.85rem; }
