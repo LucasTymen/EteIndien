@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.min.css">
 <style>
   .funnel-bar { height: 34px; border-radius: 6px; background: var(--ei-orange); color: #fff; display: flex; align-items: center; padding: 0 12px; font-weight: 600; margin: 6px 0; min-width: 90px; transition: width .3s; }
   .funnel-bar.alt { background: var(--ei-slate); }
@@ -42,7 +43,7 @@
 </header>
 <main id="contenu">
 <section class="hero-band">
-  <div class="hero-canvas" aria-hidden="true"></div>
+  <div class="hero-slider" aria-hidden="true"></div>
   <div class="inner">
     <p class="eyebrow">Livre blanc · Partie 8 — Budget et rentabilité · Avis chiffré</p>
     <h1>Devis estimatif — <em>avis chiffré</em> dynamique</h1>
@@ -182,7 +183,7 @@
   refresh();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
-<script src="assets/js/liquid-gradient-hero.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flickity/2.3.0/flickity.min.js"></script>
+<script src="assets/js/hero-slider.js"></script>
 </body>
 </html>

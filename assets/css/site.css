@@ -257,10 +257,12 @@ article.chapitre blockquote { border-left: 3px solid var(--ei-orange); margin: 1
 article.chapitre strong { color: var(--ei-ink); }
 
 /* ============================================================
-   Hero band — effet « liquid gradient » du CodePen
-   cameronknight/pen/ogxWmBP (three.js + TouchTexture), monté
-   UNIQUEMENT dans .hero-band via assets/js/liquid-gradient-hero.js.
-   Fond sombre ardoise, titre Fraunces en capitales (héritage hero site EI).
+   Hero band — slider Flickity avec parallaxe, adapté du CodePen
+   Skoulix/pen/BRJRPd (« Flickity - Hero Slider with Parallax
+   Background Images »), monté UNIQUEMENT dans .hero-band via
+   assets/js/hero-slider.js. Images : visuels des programmes du site
+   officiel ete-indien-editions.fr (#nos_programmes).
+   Voile sombre pour lisibilité, titre Fraunces en capitales.
    ============================================================ */
 .hero-band {
   position: relative; overflow: hidden;
@@ -270,8 +272,15 @@ article.chapitre strong { color: var(--ei-ink); }
   color: #fff;
   border-radius: 0 0 var(--ei-radius) var(--ei-radius);
 }
-.hero-band .hero-canvas { position: absolute; inset: 0; z-index: 0; }
-.hero-band .hero-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
+.hero-band .hero-slider { position: absolute; inset: 0; z-index: 0; }
+.hero-band .hero-slide {
+  width: 100%; height: 100%;
+  background-size: cover; background-position: 50% 50%;
+}
+.hero-band::after { /* voile sombre par-dessus le slider, sous le texte */
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(160deg, rgba(10, 14, 22, 0.80) 0%, rgba(16, 21, 31, 0.55) 55%, rgba(16, 21, 31, 0.75) 100%);
+}
 .hero-band .inner { position: relative; z-index: 1; max-width: 1320px; margin: auto; }
 .hero-band .eyebrow { color: rgba(255, 255, 255, 0.85); }
 .hero-band h1 {
@@ -289,6 +298,8 @@ article.chapitre strong { color: var(--ei-ink); }
 .hero-band .button.secondary:hover { background: rgba(255, 255, 255, 0.15); color: #fff; border-color: #fff; }
 .hero-band small { color: rgba(255, 255, 255, 0.8); }
 @media (prefers-reduced-motion: reduce) {
-  .hero-band .hero-canvas { display: none; }
-  .hero-band { background: linear-gradient(150deg, #10151f 0%, #1b2735 60%, #274b63 100%); }
+  .hero-band .hero-slider { display: none; }
+  .hero-band {
+    background: #10151f url("https://www.ete-indien-editions.fr/wp-content/uploads/Anne-Marie.jpg") center / cover no-repeat;
+  }
 }
