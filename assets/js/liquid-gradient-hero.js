@@ -75,14 +75,18 @@
       new THREE.Color('#1b2735'), // ardoise
       new THREE.Color('#274b63'), // bleu pétrole
       new THREE.Color('#3d6b8a'), // bleu clair
-      new THREE.Color('#e8b04b')  // touche chaude très discrète
+      new THREE.Color('#46617e')  // bleu ardoise clair (fin de dégradé, sans teinte chaude)
     ];
 
     var uniforms = {
       uTime: { value: 0 },
       uResolution: { value: new THREE.Vector2(1, 1) },
       uTouch: { value: touchTexture.texture },
-      uPalette: { value: palette.map(function (c) { return new THREE.Vector3(c.r, c.g, c.b); }) }
+      uC0: { value: [palette[0].r, palette[0].g, palette[0].b] },
+      uC1: { value: [palette[1].r, palette[1].g, palette[1].b] },
+      uC2: { value: [palette[2].r, palette[2].g, palette[2].b] },
+      uC3: { value: [palette[3].r, palette[3].g, palette[3].b] },
+      uC4: { value: [palette[4].r, palette[4].g, palette[4].b] }
     };
 
     var vertexShader = [
@@ -101,17 +105,24 @@
     var fragmentShader = [
       'uniform float uTime;',
       'uniform vec2 uResolution;',
-      'uniform vec3 uPalette[5];',
+      'uniform sampler2D uTouch;',
+      'uniform vec3 uC0;',
+      'uniform vec3 uC1;',
+      'uniform vec3 uC2;',
+      'uniform vec3 uC3;',
+      'uniform vec3 uC4;',
       'varying vec2 vUv;',
       'void main() {',
       '  vec2 uv = vUv;',
       '  uv.x *= uResolution.x / uResolution.y;',
       '  float t = uTime * 0.08;',
-      '  float g = uv.x * 0.6 + uv.y * 0.4 + sin(t) * 0.15 + cos(uv.y * 3.0 - t) * 0.1;',
-      '  vec3 col = mix(uPalette[0], uPalette[1], smoothstep(0.0, 0.35, g));',
-      '  col = mix(col, uPalette[2], smoothstep(0.3, 0.6, g));',
-      '  col = mix(col, uPalette[3], smoothstep(0.55, 0.8, g));',
-      '  col = mix(col, uPalette[4], smoothstep(0.93, 1.0, g));',
+      '  float g = clamp(uv.x * 0.55 + uv.y * 0.45 + sin(t) * 0.12 + cos(uv.y * 3.0 - t) * 0.08, 0.0, 1.0);',
+      '  vec3 col = mix(uC0, uC1, smoothstep(0.0, 0.35, g));',
+      '  col = mix(col, uC2, smoothstep(0.30, 0.60, g));',
+      '  col = mix(col, uC3, smoothstep(0.58, 0.82, g));',
+      '  col = mix(col, uC4, smoothstep(0.80, 1.0, g));',
+      '  float touch = texture2D(uTouch, vUv).r;',
+      '  col += touch * vec3(0.35, 0.42, 0.50);', // halo liquide autour du pointeur
       '  gl_FragColor = vec4(col, 1.0);',
       '}'
     ].join('\n');
